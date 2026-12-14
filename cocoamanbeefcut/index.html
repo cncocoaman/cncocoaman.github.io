@@ -1,0 +1,2178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>牛肉部位学习图册</title><style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+:root:not([data-app-block-surface], [data-visualize-standalone]) > body {
+  padding: 12px;
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-annotation-hover],
+[data-codex-dashboard-annotation-hover] * {
+  cursor: var(--codex-dashboard-review-cursor, crosshair) !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* The shared runtime owns data-tooltip; suppress AppBlock's pseudo-tooltip. */
+main [data-tooltip]::after {
+  content: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+ :root{--font-size-base:15px;--viz-series-1:light-dark(#b6633d,#ed9c72);--viz-series-2:light-dark(#438a77,#8dc7b7)}
+ body{margin:0;background:var(--background);color:var(--foreground);font-family:system-ui,-apple-system,'Noto Sans CJK SC','Microsoft YaHei',sans-serif}main{max-width:860px;margin:0 auto;padding:32px 24px 60px}.intro{margin-bottom:28px}.intro h1{margin-bottom:12px}.intro p{margin-top:10px;line-height:1.75}.eyebrow{color:var(--muted-foreground);font-size:13px;letter-spacing:.08em}.reference{margin-top:38px}.reference h2{margin-bottom:15px}.reference h3{margin-top:26px;margin-bottom:12px}.reference p,.reference li{line-height:1.75}.reference li{margin-bottom:10px}.reference .table{font-size:13px}.reference .table th:first-child{width:24%}.reference .table th:nth-child(2){width:36%}.reference .table td{line-height:1.75;vertical-align:top;overflow-wrap:anywhere}.muted{color:var(--muted-foreground)}.source-refs{font-size:12px}.source-entry{margin-top:20px;overflow-wrap:anywhere;font-size:13px}.source-entry p{margin:5px 0}.demo-reference{break-inside:avoid}.demo-reference svg{display:block;width:100%;height:auto}.reference a{overflow-wrap:anywhere}.download-note{margin-top:15px;color:var(--muted-foreground);font-size:13px}@media(max-width:560px){main{padding:24px 14px 40px}.reference .table{min-width:650px}.intro h1{font-size:26px}}@media print{@page{size:A4;margin:15mm}body{color:#222;background:white}main{padding:0;max-width:none}.reference{break-before:page}.reference tr,.source-entry{break-inside:avoid}.intro{margin-bottom:15px}.table-responsive{overflow:visible}.reference .table{min-width:0;font-size:10px}a{color:inherit;text-decoration:none}#ba-cut-panel{display:none!important}#ba-map-panel{display:flex!important}.nav,.viz-controls{display:none!important}.demo-reference svg{max-height:190px}.reference p,.reference li{font-size:11px}}
+ </style><style>
+#ba-play-demo { margin: 8px 0; padding: 8px 14px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+#ba-cut-diagram > g.ba-stage-active { animation: ba-stage-focus 1.1s ease-in-out both; transform-box: fill-box; }
+#ba-cut-diagram > g.ba-stage-muted { opacity: .25; }
+@keyframes ba-stage-focus { 0% { opacity: .25; } 35%, 85% { opacity: 1; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #ba-cut-diagram > g.ba-stage-active { animation: none; } }
+</style>
+<link rel="icon" href="../mark.svg">
+<style>/* Atlas layout */
+:root { color-scheme:light; --background:#faf8f1; --foreground:#2e332b; --muted-foreground:#625f55; --viz-series-1:#a04522; --viz-series-2:#377c67; }
+main{max-width:984px;padding-top:0}
+.sitebar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sitebar{min-height:66px;border-bottom:1px solid #d9d6c9;margin-bottom:24px;font-size:14px}
+.sitebar a,.sitebar a:hover{color:#224b41;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.sitebar img{width:26px;height:26px}
+.intro{margin-bottom:18px}
+.intro h1{font:700 clamp(26px,4.2vw,40px)/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.04em;margin:8px 0}
+.intro p{margin:4px 0;color:#645e51}
+.intro .eyebrow{font:600 12px/1.5 monospace;color:#93472c;letter-spacing:.15em}
+#beef-atlas .nav{display:flex;gap:6px;border-bottom:1px solid #d8d3c4;border-radius:0;padding:0;background:none;align-items:center;width:100%}
+#beef-atlas .nav-link{background:none;color:#59594e;box-shadow:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:10px 18px;cursor:pointer}
+#beef-atlas .nav-link.active{border-bottom-color:#954521;color:#843717;font-weight:bold}
+#beef-atlas .form-label{display:flex;align-items:center;gap:12px;width:100%;white-space:nowrap;font-size:14px;margin:0}
+#beef-atlas .form-select{font-size:16px;flex:1;min-width:0;max-width:420px;min-height:44px;border:1px solid #d5ccba;border-radius:8px;background-color:#fffef9;color:#2f392e;padding-left:12px;cursor:pointer}
+#beef-atlas .viz-controls{display:flex;flex:1;min-width:0;align-items:center;margin:0;gap:0}
+#ba-motion,#ba-play-demo{border:1px solid #d5ccba;color:#304a3d;font:inherit;font-size:14px;cursor:pointer;min-height:44px;border-radius:8px;padding:7px 12px;background:transparent}
+#ba-play-demo{background:#254c40;color:#fff;margin:0}
+#beef-atlas .atlas-svg text{font-family:inherit;font-size:15px}
+#beef-atlas #ba-map .cow-region{stroke:#ffe4b9;stroke-opacity:.68;stroke-dasharray:4 3;stroke-width:1;fill:transparent;cursor:pointer}
+#beef-atlas #ba-map .cow-region:hover{fill:#ffdda12e}
+#ba-map .map-key{cursor:pointer}
+#ba-map .map-key:hover text{fill:#a5401e;text-decoration:underline}
+#ba-map .map-key path,#ba-map .map-key circle,.animal{pointer-events:none}
+#beef-atlas #ba-map .map-key text{font-weight:600}
+#beef-atlas #ba-map .leader{stroke:#907859;opacity:.8;stroke-width:1}
+#beef-atlas #ba-map .cut-highlight{fill:#ffb653eb;stroke:#ffedb8;stroke-width:2;animation:reveal .36s ease-out}
+#beef-atlas #ba-map .inner-cut{stroke-width:2.3;stroke-dasharray:5 3}
+#beef-atlas .key-solid.actual{background:#ffb653}
+#beef-atlas #ba-map .animal path{vector-effect:none}
+#ba-info{padding:18px 20px;background:#f2eede;border-radius:12px;line-height:1.65;gap:8px}
+#ba-info .atlas-name{font-size:22px;font-weight:700}
+#ba-info .atlas-summary{align-items:center}
+#ba-info #ba-note{color:#564534}
+#ba-info a,#ba-demo-source a,.reference a{color:#245b51}
+#beef-atlas .atlas-meta{font-size:13px;line-height:1.65}
+#beef-atlas .atlas-caption{color:#5e6259}
+#ba-map-panel>div.atlas-meta{justify-content:center}
+.reference .table-responsive{max-width:100%;overflow:auto}
+.reference td{color:#30352d}
+.reference table{background:#fffdf7}
+.reference thead{background:#eee9d9}
+.reference h2{padding-top:18px;border-top:1px solid #cecbbd;font-size:23px}
+#ba-cut-panel .stage-status{font-size:14px;color:#605240;min-height:24px;text-align:center}
+#ba-cut-panel .stage-status:empty{display:none}
+.demo-reference{overflow:auto}
+.to-top{display:block;margin-top:25px;color:#23493c}
+@media(max-width:600px){
+  .sitebar{min-height:54px;margin-bottom:15px}
+  .intro p{font-size:14px}
+  .intro{margin-bottom:10px}
+  #beef-atlas .nav-link{flex:1;text-align:center}
+  .tools{gap:8px}
+  #ba-motion{font-size:13px;padding:6px 9px}
+  #beef-atlas .form-label>span{display:none}
+  #beef-atlas .atlas-svg text{font-size:13px}
+  #ba-info{padding:14px}
+  #ba-info .atlas-name{font-size:20px}
+  #beef-atlas .atlas-meta{gap:4px 10px}
+  .reference .table{min-width:0}
+  .reference :is(tbody,td,tr,table){display:block;width:100%}
+  .reference .table thead{display:none}
+  .reference .table tr{padding:12px;border-bottom:1px solid #d7d0bf}
+  .reference .table td{padding:4px 0;border:0;font-size:14px}
+  .reference .table td strong{font-size:16px}
+}
+@keyframes reveal{from{fill-opacity:.25}}
+@keyframes breathing{50%{transform:scaleY(1.018) scaleX(1.004)}}
+@keyframes chewing{45%{transform:translate(2px,3px) rotate(-1.4deg)}}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.07)}}
+@keyframes nod{0%,100%,60%{transform:rotate(0deg)}25%{transform:rotate(-3deg)}78%{transform:rotate(2deg)}}
+@keyframes flick{0%,27%,34%,100%{transform:rotate(0deg)}29%{transform:rotate(-16deg)}31%{transform:rotate(7deg)}}
+@keyframes swish{0%,27%,67%,100%{transform:rotate(0deg)}37%{transform:rotate(-5deg)}48%{transform:rotate(19deg)}57%{transform:rotate(-4deg)}}
+.animal .swish{transform-origin:740px 103px;animation:swish 6.8s ease-in-out infinite}
+.animal .nod{transform-origin:193px 156px;animation:nod 8s ease-in-out infinite}
+.animal .blink{transform-origin:120px 139px;animation:blink 4.5s linear infinite}
+.animal .flick{transform-origin:160px 124px;animation:flick 5.5s ease-in-out infinite}
+.animal .chew{transform-origin:120px 192px;animation:chewing 1.5s ease-in-out infinite}
+.animal .breath{transform-origin:448px 86px;animation:breathing 4s ease-in-out infinite}
+#beef-atlas.still .animal g{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#beef-atlas #ba-map .cut-highlight{animation:none}}
+@media print{.sitebar,.tools,.to-top,#ba-motion,#ba-play-demo{display:none!important}.animal g{animation:none!important}#ba-map{print-color-adjust:exact}#ba-map-panel{break-inside:avoid}}
+</style>
+</head><body><main id="top">
+<nav class="sitebar"><a href="../"><img src="../mark.svg" alt="">← 站点导航</a>
+<a href="print-atlas.pdf">打印图册 PDF ↓</a></nav>
+<header class="intro"><p class="eyebrow">BEEF CUTS · 43 个条目</p>
+<h1>牛肉分切图鉴</h1>
+<p>点选牛身或从菜单查找部位，了解取肉位置、分切方式和常见做法。</p>
+</header><div id="beef-atlas">
+  <style>
+    #beef-atlas { --unit: var(--font-size-base); color: var(--foreground); }
+    #beef-atlas .atlas-stack { display: flex; flex-direction: column; gap: calc(var(--unit) * .85); }
+    #beef-atlas .atlas-head { padding-right: 96px; }
+    #beef-atlas .atlas-caption { color: var(--muted-foreground); }
+    #beef-atlas .atlas-svg { display: block; width: 100%; overflow: visible; }
+    #beef-atlas .atlas-svg text { fill: var(--foreground); font-family: inherit; font-size: var(--font-size-base); font-weight: 400; }
+    #beef-atlas .atlas-svg .secondary { fill: var(--muted-foreground); }
+    #beef-atlas .atlas-svg path, #beef-atlas .atlas-svg line, #beef-atlas .atlas-svg ellipse, #beef-atlas .atlas-svg rect { vector-effect: non-scaling-stroke; }
+    #beef-atlas .cow-outline { fill: var(--muted); stroke: color-mix(in srgb, var(--foreground) 48%, transparent); stroke-width: 1.3; }
+    #beef-atlas .cow-region { fill: color-mix(in srgb, var(--foreground) 4%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 19%, transparent); stroke-width: .9; }
+    #beef-atlas .cow-region:hover { fill: color-mix(in srgb, var(--viz-series-1) 14%, var(--background)); }
+    #beef-atlas .cow-bone { fill: none; stroke: color-mix(in srgb, var(--foreground) 26%, transparent); stroke-width: 1; }
+    #beef-atlas .cut-highlight { fill: color-mix(in srgb, var(--viz-series-1) 35%, var(--background)); stroke: var(--viz-series-1); stroke-width: 1.5; pointer-events: none; }
+    #beef-atlas .inner-cut { stroke-dasharray: 5 3; }
+    #beef-atlas .leader { fill: none; stroke: color-mix(in srgb, var(--foreground) 45%, transparent); stroke-width: 1; }
+    #beef-atlas .selected-leader { fill: none; stroke: var(--viz-series-1); stroke-width: 1.5; }
+    #beef-atlas .atlas-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--unit) * .5); }
+    #beef-atlas .atlas-name { font-weight: 500; }
+    #beef-atlas .atlas-meta { display: flex; flex-wrap: wrap; gap: calc(var(--unit) * .5) calc(var(--unit) * 1.1); }
+    #beef-atlas .atlas-notes { display: grid; gap: calc(var(--unit) * .4); }
+    #beef-atlas [hidden] { display: none !important; }
+    #beef-atlas .small-key { display: inline-flex; gap: 6px; align-items: center; }
+    #beef-atlas .key-solid { display: inline-block; width: 18px; height: 9px; background: color-mix(in srgb, var(--viz-series-1) 35%, var(--background)); }
+    #beef-atlas .key-dashed { display: inline-block; width: 18px; height: 0; border-top: 1.5px dashed var(--viz-series-1); }
+    #beef-atlas .diagram-ink { fill: color-mix(in srgb, var(--viz-series-1) 28%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 55%, transparent); stroke-width: 1; }
+    #beef-atlas .diagram-other { fill: color-mix(in srgb, var(--viz-series-2) 26%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 55%, transparent); stroke-width: 1; }
+    #beef-atlas .diagram-fat { fill: var(--background); stroke: color-mix(in srgb, var(--foreground) 38%, transparent); stroke-width: 1; }
+    #beef-atlas .diagram-bone { fill: color-mix(in srgb, var(--foreground) 9%, var(--background)); stroke: color-mix(in srgb, var(--foreground) 48%, transparent); stroke-width: 1; }
+    #beef-atlas .diagram-grain { fill: none; stroke: color-mix(in srgb, var(--foreground) 35%, transparent); stroke-width: .9; }
+    #beef-atlas .diagram-cut { fill: none; stroke: var(--viz-series-1); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <div class="atlas-stack">
+
+    <div class="nav nav-pills" role="tablist" aria-label="学习内容">
+      <button class="nav-link active" id="ba-tab-map" type="button" role="tab" aria-controls="ba-map-panel" aria-selected="true">身体位置</button>
+      <button class="nav-link" id="ba-tab-cut" type="button" role="tab" aria-controls="ba-cut-panel" aria-selected="false">怎样分切</button>
+    </div>
+    <div id="ba-map-panel" class="atlas-stack" role="tabpanel" aria-labelledby="ba-tab-map">
+      <div class="tools"><div class="viz-controls"><label class="form-label" for="ba-select"><span>部位或菜单名</span><select class="form-select" id="ba-select" aria-label="选择牛肉名称"></select></label></div><button type="button" id="ba-motion">暂停牛身动画</button></div>
+      <svg id="ba-map" class="atlas-svg" role="img" aria-label="牛的侧面教学示意，头朝左，尾朝右；高亮当前选择部位"></svg>
+      <div class="atlas-meta text-small"><span class="small-key"><span class="key-solid actual"></span>所选取肉区</span><span class="small-key"><span class="key-dashed"></span>体内位置／范围名称</span><span class="atlas-caption">教学示意，边界随分割体系变化</span></div>
+      <div class="atlas-stack" aria-live="polite" id="ba-info">
+        <div class="atlas-summary"><span class="atlas-name" id="ba-name"></span><span id="ba-en" class="atlas-caption"></span></div>
+        <div class="atlas-notes"><div id="ba-location"></div><div id="ba-route"></div><div id="ba-note" class="text-small"></div></div>
+        <div class="atlas-meta text-small"><span id="ba-cook"></span><span id="ba-source"></span></div>
+      </div>
+    </div>
+    <div id="ba-cut-panel" class="atlas-stack" role="tabpanel" aria-labelledby="ba-tab-cut" hidden>
+      <div class="viz-controls"><label class="form-label" for="ba-demo"><span>选择分切关系</span><select class="form-select" id="ba-demo"><option value="loin">西冷、菲力与 T 骨</option><option value="rib">肋眼怎样变成战斧</option><option value="blade">板腱怎样变成 Flat iron</option><option value="ribs">短肋怎样切成牛仔骨</option><option value="grain">分肉块与横纹切片</option></select></label></div>
+      <div id="ba-cut-key" class="atlas-meta text-small"><span class="small-key"><span class="key-solid"></span>外脊／西冷</span><span class="small-key"><span class="key-solid" style="background:color-mix(in srgb, var(--viz-series-2) 26%, var(--background))"></span>里脊／菲力</span><span>中间浅色：腰椎骨</span></div>
+      <svg id="ba-cut-diagram" class="atlas-svg" role="img" aria-label="所选牛肉的分切关系示意"></svg>
+      <div id="ba-demo-caption" aria-live="polite"></div>
+      <div id="ba-demo-source" class="text-small"></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('beef-atlas');
+  const $ = s => root.querySelector(s);
+  const SOURCES = {
+    G:{name:'中国牛肉分割标准',url:'https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3CC321ABE5EC8F9969D9A06FAC0F4B9F',detail:'GB/T 27643—2011，第3、4节与附录C。用于中文名称和分切层级；不照搬有勘误提示的部位图。'},
+    C:{name:'加拿大 CFIA 分割手册',url:'https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/beef',detail:'用于腰部横截面、解剖大区与前后腿肉的位置。各国分割边界仍有差异。'},
+    A:{name:'澳洲 MLA 部位指南',url:'https://www.australianbeef.com.au/cooking/beef-cuts/',detail:'用于澳式名称、部位与常见烹调；不采用该页将 scotch fillet 误列为里脊组成的句子。'},
+    AU:{name:'澳洲 MLA 牛排名称',url:'https://www.australianbeef.com.au/cooking/cooking-techniques/butchers-guide-to-popular-beef-cuts/',detail:'核对 sirloin / porterhouse / New York，以及 scotch fillet / ribeye 的澳洲用法。'},
+    UK:{name:'英国 AHDB：Striploin',url:'https://ahdb.org.uk/striploin',detail:'英国分割表中 Striploin 使用 Sirloin 名称。'},
+    U:{name:'USDA 鲜牛肉分割规格',url:'https://www.ams.usda.gov/sites/default/files/media/IMPS_100_Fresh_Beef%5B1%5D.pdf',detail:'IMPS Fresh Beef Series 100。用于 short ribs、inside/outside skirt、hanger 与美式 T-bone / porterhouse。'},
+    F:{name:'美国牛肉协会：Flat iron',url:'https://www.beefitswhatsfordinner.com/cuts/cut/2502/flat-iron-steak',detail:'Flat iron 从 top blade 去除内部结缔组织后得到。'},
+    R:{name:'美国牛肉协会：带骨肋眼',url:'https://www.beefitswhatsfordinner.com/cuts/cut/44475/rib-steak-bone-in',detail:'战斧为保留长肋骨、修出外露骨段的带骨肋眼形态。'},
+    Z:{name:'潮州牛肉火锅地方标准',url:'https://dbba.sacinfo.org.cn/stdDetail/ea30bd60105310be4692353bc73953f12080202fca4e64bf5a5ebe83f2de97d5',detail:'DB4451/T 9—2024，表2（PDF第6—7页）、表4（第8页）和附录图A.19。地方饮食术语不能自动等同西式肌肉名。'},
+    B:{name:'蔡溪记分割与命名说明',url:'https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c51c05a191644bdfbecb5c4d6370b176',detail:'商务部老字号数字博物馆。仅用于该店匙仁／匙皮分开命名、背脊吊龙及顺筋膜分割的实务说明。'},
+    N:{name:'农业部食农教育：牛肉',url:'https://fae.moa.gov.tw/map/food_item.php?id=259&type=AS01',detail:'用于牛腩在日常语言中涵盖腹部、近肋带筋脂肉块的解释。'},
+    J:{name:'USMEF 日美澳名称对照',url:'https://www.americanmeat.jp/trd/database/rank/parts_b.html',detail:'用于ミスジ、ザブトン、イチボ等常见对应；仍需注意规格、年代和菜单差异。'},
+    H:{name:'日本食肉中心：Harami',url:'https://www.jmi.or.jp/info/word/ha/ha_031.html',detail:'解释横膈膜两部分和 Harami 的广义、狭义用法。'},
+    S:{name:'日本食肉中心：Sagari',url:'https://www.jmi.or.jp/info/word/sa/sa_006.html',detail:'Sagari / hanging tender 是横膈膜靠腰椎的部分；一些菜单与 Harami 合称。'},
+    K:{name:'日本 ALIC：肩部烧肉',url:'https://www.alic.go.jp/koho/kikaku03_001173.html',detail:'肩部 Zabuton 也可按特上 Karubi 售卖，说明 Karubi 不能锁定为单一肌肉。'},
+    I:{name:'乌拉圭 INAC 分割手册',url:'https://uruguaymeats.uy/wp-content/uploads/2024/05/Manual-Cortes-de-Carne_-CHING-DIGITAL-2023-12-18-1.pdf',detail:'金钱腱 Golden Coin，PDF第108页（纸面第100页）：后腿体系的一种具体分割。其他地区可有不同用法。'},
+    W:{name:'西北农林科技大学牛肉科普',url:'https://nbcic.nwsuaf.edu.cn/kpxz/109292.htm',detail:'仅用于肥牛可以由腰背、腹部等不同部位制作这一有限事实。'},
+    Q:{name:'MLA：逆纹切肉',url:'https://www.aussiebeefandlamb.sg/blog/How-To-Cut-Your-Meat/',detail:'横纹是相对于肌纤维走向，把长纤维切短；不等于固定相对牛身或砧板的方向。'}
+  };
+  const DATA = [
+    {id:'strip',group:'西式牛排',name:'西冷／外脊／纽约客',en:'Striploin → Strip steak / New York strip',shape:'strip',loc:'腰背外侧，沿腰椎上方；在肋眼后面。',route:'腰部去骨 → 取外脊长条 → 横切成西冷牛排',note:'英澳 Sirloin 常指这一带；美式 Sirloin 是更靠后的臀腰区。',cook:'煎、烤；也可切薄片',src:['G','UK','AU']},
+    {id:'tender',group:'西式牛排',name:'菲力／里脊／牛柳',en:'Tenderloin → Filet mignon / Fillet steak',shape:'tender',inside:true,loc:'腰椎腹侧的深层长条肌肉，藏在身体里面。',route:'腰部内侧取出整条里脊 → 修膜 → 横切成菲力',note:'与西冷有内外位置关系；不是西冷后面接着的另一段。',cook:'煎、烤、快炒',src:['G','C','AU']},
+    {id:'ribeye',group:'西式牛排',name:'肋眼／眼肉／肉眼',en:'Ribeye；澳洲 Scotch fillet / Cube roll',shape:'ribeye',loc:'肋骨靠背脊的一端，在肩颈肉与外脊之间。',route:'肋背部 → 去骨眼肉整条 → 横切成肋眼牛排',note:'“眼”描述切块外观；Scotch fillet 指肋眼，不是菲力。',cook:'煎、烤',src:['G','A','AU']},
+    {id:'tbone',group:'西式牛排',name:'T 骨／丁骨',en:'T-bone steak',shape:'loinwhole',inside:true,loc:'腰部同一截面，包含外脊、腰椎骨与部分里脊。',route:'保留腰椎与两侧相邻肉 → 横切 → T 骨牛排',note:'它是天然相连的一片；“T”来自腰椎截面，不是一根肋骨。',cook:'煎、烤；两侧肉厚薄不同',src:['C','U','AU']},
+    {id:'porter',group:'西式牛排',name:'红屋牛排（美式）',en:'Porterhouse steak — US',shape:'loinwhole',inside:true,loc:'美式短腰部较靠后，里脊截面通常更大。',route:'带骨短腰部后段 → 横切 → 较大里脊份额的 T 骨式牛排',note:'澳洲 Porterhouse 也常指无骨西冷；要先看国家和实物。',cook:'煎、烤',src:['U','AU']},
+    {id:'tomahawk',group:'西式牛排',name:'战斧牛排',en:'Tomahawk / Long-bone ribeye',shape:'ribbone',loc:'肋背部，与肋眼同一区域，连着一根长肋骨。',route:'肋部保留长肋骨 → 修去骨端附肉 → 分切成战斧',note:'名称主要描述保骨与修整形式，不是独立肌肉或品质等级。',cook:'烤、煎后入炉',src:['R']},
+    {id:'chuck',group:'肩颈与肩胛',name:'上脑',en:'High rib；与 Chuck eye / Chuck roll 有相关区域',shape:'chucktop',loc:'颈后至前段胸背，在眼肉前面。',route:'肩颈背大区 → 剔取前段背肉 → 分切',note:'上脑不是脑；整个 Chuck 区更大，不能与上脑完全划等号。',cook:'按筋膜与厚薄选择煎、涮、炖',src:['G','A']},
+    {id:'blade',group:'肩颈与肩胛',name:'板腱／牡蛎肉',en:'Top blade / Oyster blade；日式 Misuji（ミスジ）相关',shape:'blade',loc:'肩胛骨附近的一块肉，典型切面有中央筋膜。',route:'肩部按肌肉缝分出板腱 → 带中央筋膜横切',note:'常见板腱牛排保留中筋；与去筋后的 Flat iron 要区分。',cook:'煎、烤、薄切；关注中筋',src:['A','F','J']},
+    {id:'flatiron',group:'肩颈与肩胛',name:'Flat iron／去筋板腱牛排',en:'Flat iron steak',shape:'blade',loc:'同样来自肩胛附近的板腱来源肉块。',route:'整块板腱沿中筋分开 → 去掉中筋 → 再切份',note:'关键差别是去筋工序；肩部也能分出适合快煎的嫩肉。',cook:'煎、烤、快炒',src:['F','A']},
+    {id:'chucktender',group:'肩颈与肩胛',name:'辣椒条／嫩肩肉',en:'Chuck tender；日式 Togarashi',shape:'chucktender',loc:'肩胛骨周围，一块细长、外形似辣椒的肌肉。',route:'沿肩部天然肉缝 → 分出冈上肌肉块 → 修整',note:'又可见“小里脊”俗名，但它不是真正的 Tenderloin。',cook:'薄切或炖煮，按修筋情况处理',src:['G','J']},
+    {id:'zabuton',group:'肩颈与肩胛',name:'肩胛翼板类／Zabuton',en:'Chuck flap；ザブトン',shape:'chucklower',loc:'肩颈肉靠肋骨一侧的肩部区域。',route:'肩部大分割 → Chuck flap 类分切 → 烧肉片',note:'日式菜单可作特上 Karubi；不能与板腱／Misuji 混为同块。',cook:'薄切烧烤',src:['J','K']},
+    {id:'brisket',group:'前胸、肋腹与腹胁',name:'牛胸肉／美式烟熏胸肉',en:'Brisket',shape:'brisket',loc:'前胸下方、靠胸骨与前腿之间。',route:'前胸大块 → 按规格修整与分开肌层 → 炖烤',note:'英文 Brisket 是前胸分割，不代表所有中文牛腩。',cook:'炖、焖、低温长时烟熏',src:['G','C','A']},
+    {id:'niunan',group:'前胸、肋腹与腹胁',name:'牛腩',en:'中文市场范围名；没有唯一英文',shape:'niunan',range:true,loc:'通常指腹部、近肋一带带筋带脂的肉；销售范围会变化。',route:'依具体规格取胸、肋腹或腹胁相关肉 → 修整 → 切块',note:'可遇到 Brisket、Plate、Flank 等不同货源，不能互相视为同一块。',cook:'常用于炖、焖、咖喱',src:['N','G']},
+    {id:'shortrib',group:'前胸、肋腹与腹胁',name:'牛小排／短肋',en:'Short ribs',shape:'shortrib',loc:'肋骨与附着肉，可来自肩肋、肋区或肋腹区的相应切块。',route:'带肉肋排 → 按肋骨分块或去骨 → 牛小排',note:'不是只有一个固定大小；骨位、留肉和修整规格影响外观。',cook:'厚块炖烤；薄切烧烤',src:['U','C']},
+    {id:'flanken',group:'前胸、肋腹与腹胁',name:'牛仔骨／横切牛小排',en:'Flanken-style short ribs',shape:'shortrib',loc:'来源仍是带肉短肋，只是锯切方向不同。',route:'横着锯过多根肋骨 → 薄片中出现数颗骨截面',note:'它是切法和商品形态；没有一块独立叫“牛仔骨”的肌肉。',cook:'薄片煎烤',src:['U']},
+    {id:'ribfingers',group:'前胸、肋腹与腹胁',name:'肋条／肋间肉',en:'Rib fingers / Intercostal meat',shape:'ribfingers',loc:'相邻肋骨之间的条状肉。',route:'沿一根根肋骨之间剔肉 → 形成肉条',note:'不等于整块去骨牛小排；商品“肋条”也应核对具体规格。',cook:'炖、烤',src:['J','U']},
+    {id:'flank',group:'前胸、肋腹与腹胁',name:'腹胁牛排',en:'Flank steak',shape:'flank',loc:'后腹壁，腰部下方、后腿前方。',route:'后腹壁分出扁平肌肉 → 去膜 → 跨纤维切片',note:'它不是所有牛腩的英文；也不是 Skirt 或 Hanger。',cook:'快烤后逆纹切，或薄切炒',src:['C','A','U']},
+    {id:'skirt',group:'前胸、肋腹与腹胁',name:'外裙／Outside skirt',en:'Outside skirt；Harami 常见相关',shape:'diaphragm',inside:true,loc:'横膈膜靠肋腹一侧的肌肉部分，处于身体内部。',route:'横膈膜分出外裙肉 → 去膜 → 逆纹切片',note:'日式 Harami 常指这一类横膈膜肉，也可能广义合称；内裙是另一块肉。',cook:'煎烤、逆纹切',src:['U','H','J']},
+    {id:'insideskirt',group:'前胸、肋腹与腹胁',name:'内裙／Inside skirt',en:'Inside skirt',shape:'plate',inside:true,loc:'肋腹壁内侧的腹横肌，属于腹壁肌肉。',route:'肋腹壁内侧分出肌肉 → 去膜 → 逆纹切片',note:'外裙来自横膈膜，内裙来自腹壁；不能只凭“裙边肉”三个字判断。',cook:'煎烤、逆纹切',src:['U','J']},
+    {id:'hanger',group:'前胸、肋腹与腹胁',name:'Hanger／横膈膜厚肉',en:'Hanging tender / Onglet；日式 Sagari（サガリ）',shape:'hanger',inside:true,loc:'横膈膜靠脊柱附着的较厚部分，位置在身体内部。',route:'取横膈膜厚肉 → 修掉中央结缔组织 → 分切',note:'英文虽有“hanging”，也不能把它翻成潮汕“吊龙”。',cook:'快煎烤，逆纹切',src:['U','S','A']},
+    {id:'rump',group:'臀腰、后腿与牛腱',name:'臀肉／臀腰肉／尾龙扒',en:'Rump（各体系边界有差异）',shape:'rump',loc:'后躯上部、靠近髋部与股骨上端。',route:'臀腰大块 → 顺筋膜分肌 → 牛排、片或块',note:'与整个后大腿 Round 不同；澳式 Rump 与美式 Sirloin 不完全重合。',cook:'煎烤、切片炒',src:['G','C','A']},
+    {id:'topsirloin',group:'臀腰、后腿与牛腱',name:'美式上臀腰肉',en:'Top sirloin；日式 Ranpu（ランプ）常见相关',shape:'rump',loc:'短腰后方、更靠臀部的上层肉。',route:'美式 Sirloin 大区 → Top sirloin → 牛排',note:'美国标签 Top sirloin 不能直接当作 Striploin／西冷。',cook:'煎、烤',src:['C','J']},
+    {id:'picanha',group:'臀腰、后腿与牛腱',name:'臀腰盖／Picanha',en:'Rump cap / Coulotte / Top sirloin cap',shape:'rumpcap',loc:'臀腰部较表层的盖肉，常保留脂肪盖。',route:'臀腰块分出盖肉 → 修整 → 烤肉或牛排',note:'日式 Ichibo（イチボ）有相近取肉区；各体系修整边界不完全一致。',cook:'烤、烧肉',src:['C','J','A']},
+    {id:'tritip',group:'臀腰、后腿与牛腱',name:'臀腰三角肉／Tri-tip',en:'Bottom sirloin tri-tip',shape:'tritip',loc:'臀腰下方、后腿前上方的三角形肉块。',route:'臀腰下部 → 分出三角肉 → 整烤或切牛排',note:'“三角肉”有多个地方用法，英文 Tri-tip 能进一步明确。',cook:'整烤、切片；注意纹理变化',src:['C','U','A']},
+    {id:'knuckle',group:'臀腰、后腿与牛腱',name:'牛霖／和尚头／膝圆',en:'Knuckle；美式 Sirloin tip',shape:'knuckle',loc:'后大腿前方及两侧，膝关节上方的肌肉群。',route:'后腿去骨 → 沿肌间缝取出圆形肉块 → 再分肌',note:'Sirloin tip 的名字容易误导：它来自后腿，不是西冷尖端。',cook:'切片炒、炖、烤',src:['G','C','A']},
+    {id:'topside',group:'臀腰、后腿与牛腱',name:'米龙／针扒',en:'Topside / Inside round',shape:'round',inside:true,loc:'后腿内侧的较大肉块。',route:'后腿去骨 → 顺内侧肌肉缝分出 → 切片或块',note:'属于后腿肉；英文各市场切割范围略有不同。',cook:'薄切、炖焖、烤后薄切',src:['G','C']},
+    {id:'outsideflat',group:'臀腰、后腿与牛腱',name:'大黄瓜条／烩扒',en:'Outside flat',shape:'roundoutside',loc:'后大腿外侧的宽长肉块。',route:'后腿外侧分肉 → 与小黄瓜条分开 → 修整',note:'和小黄瓜条相邻，但形状、肌肉与分割规格不同。',cook:'炖焖、烤后薄切',src:['G','C']},
+    {id:'eyeround',group:'臀腰、后腿与牛腱',name:'小黄瓜条／鲤鱼管',en:'Eye of round',shape:'eyeround',loc:'后腿后侧，一条细长圆管状的肉。',route:'后腿肌间分割 → 取出半腱肌为主的长条 → 分切',note:'既不是里脊，也不是 Ribeye；英文都含 eye 不代表同部位。',cook:'卤、炖、烤后薄切',src:['G','C']},
+    {id:'shank',group:'臀腰、后腿与牛腱',name:'牛腱／牛展',en:'Shank / Shin',shape:'shanks',loc:'前后小腿的肌肉群，肉与结缔组织相间。',route:'腿部去骨 → 牛腱；保骨横切 → 带骨牛腱圈',note:'牛腱是肌肉加筋膜，不等于纯牛蹄筋。',cook:'卤、炖、焖',src:['G','C','A']},
+    {id:'golden',group:'臀腰、后腿与牛腱',name:'金钱腱／金钱展',en:'Golden coin（需核对供应商规格）',shape:'shanks',range:true,loc:'腿部腱肉进一步细分的筋花肉块；前后腿用法会变化。',route:'腿部大块 → 分离特定小肌肉 → 修筋成条',note:'例如乌拉圭 INAC 的 Golden Coin 指后腿特定肌肉；地方叫法不一定相同，也不必然等于五花趾。',cook:'卤、炖；适当规格可薄切涮',src:['I','G']},
+    {id:'diaolong',group:'潮汕火锅',name:'吊龙',en:'潮汕背脊取肉名；无唯一西式译名',shape:'diaolong',range:true,loc:'背脊沿脊柱延伸的一长条肉。',route:'背脊部剔出长条 → 修整 → 逆纹薄切',note:'地方文献“里脊”的用法不等于西式 Tenderloin；不直接对应西冷、菲力或 Hanger。',cook:'薄切涮煮',src:['Z','B']},
+    {id:'diaolongban',group:'潮汕火锅',name:'吊龙伴',en:'吊龙相邻或带肥部分的地方名',shape:'diaolong',range:true,loc:'吊龙带肥的一侧／相关部分，取法有店家差异。',route:'背脊分割 → 保留或另分带肥部分 → 薄切',note:'不把它固定译成菲力；要看该店实际切块。',cook:'薄切涮煮',src:['Z']},
+    {id:'shibing',group:'潮汕火锅',name:'匙柄',en:'潮汕肩部取肉名',shape:'blade',range:true,loc:'前躯肩胛附近的匙肉区域，常见切面中间有较粗筋。',route:'肩部分肌取肉 → 保留典型筋线 → 逆纹薄切',note:'常与板腱作近似对照，但仅凭一条中筋不能保证所有店规格完全相同。',cook:'薄切涮煮，偏弹韧',src:['Z']},
+    {id:'shiren',group:'潮汕火锅',name:'匙仁／匙皮',en:'潮汕肩胛周围取肉名',shape:'chucklower',range:true,loc:'脖仁下方的肩胛周边，肉间常有细筋。',route:'肩部沿筋膜分层 → 分出相关肉块 → 薄切',note:'潮州标准将匙皮列为匙仁别名；也有店把上下层分开卖。',cook:'薄切涮煮',src:['Z','B']},
+    {id:'boren',group:'潮汕火锅',name:'脖仁／雪花（潮汕语境）',en:'后颈肩背取肉名',shape:'neck',loc:'后颈靠肩背上部。',route:'颈背部精选带脂纹肉块 → 逆纹薄切',note:'一般市场说“雪花”只是脂肪纹理描述，其他部位也能有雪花。',cook:'薄切涮煮',src:['Z']},
+    {id:'sanhua',group:'潮汕火锅',name:'三花趾',en:'前腱子芯的地方细分',shape:'foreshank',loc:'前小腿牛腱内部的芯肉，筋与肉交织。',route:'前腱 → 分出腱子芯 → 逆纹切片',note:'“趾”不是牛脚趾；也不用按每片必须三条筋去辨认。',cook:'薄切涮煮，也可卤炖',src:['Z']},
+    {id:'wuhua',group:'潮汕火锅',name:'五花趾／五花腱',en:'后腿内侧腱肉的地方细分',shape:'hindshank',inside:true,loc:'后腿内侧筋花较丰富的腱肉部分。',route:'后腿腱肉 → 分出筋花肉块 → 逆纹切片',note:'不是牛脚趾，也不是猪五花肉那种按脂肪层命名的切块。',cook:'薄切涮煮，也可卤炖',src:['Z']},
+    {id:'xiongkou',group:'潮汕火锅',name:'胸口朥／胸口油',en:'前胸富脂与结缔组织部分',shape:'chestfat',loc:'牛前胸下方。',route:'前胸分出黄白色富脂部分 → 修整 → 片切',note:'它不是完整 Brisket 的同义词，也不宜当作软骨来记。',cook:'涮煮，口感有韧性',src:['Z']},
+    {id:'feipian',group:'潮汕火锅',name:'肥胼／双层肉',en:'腹部带脂夹层肉的地方名',shape:'plate',range:true,loc:'腹部夹层，瘦肉与一层脂肪相伴。',route:'腹部分肉 → 保留肥瘦夹层 → 逆纹薄切',note:'不能简单当成全部牛腩的同义词。',cook:'薄切涮煮',src:['Z']},
+    {id:'nenrou',group:'潮汕火锅',name:'嫩肉（潮汕菜单）',en:'腰臀至大腿的偏瘦肉块',shape:'round',range:true,loc:'腰臀到大腿区域，具体取法看店家。',route:'腰臀后腿大块 → 按纹理拆分 → 薄切',note:'这是菜单名，不表示它就是全牛最嫩的肉，也不是菲力。',cook:'薄切涮煮',src:['Z','B']},
+    {id:'feiniu',group:'容易混淆的范围名',name:'肥牛／肥牛卷',en:'薄切牛肉商品形态；不是一个部位',shape:'feiniu',range:true,loc:'可用腰背、肋腹等多个部位，不能只标一个点。',route:'选取肉块 → 按产品工艺成形 → 薄切／卷片',note:'是否原切、来自哪里，要分别看配料表和部位标识。',cook:'涮煮、薄片烧烤',src:['W']},
+    {id:'shalang',group:'容易混淆的范围名',name:'沙朗／莎朗',en:'跨地区歧义译名',shape:'shalang',range:true,loc:'不同地区可指肋眼、外脊等；单靠中文无法唯一定位。',route:'先查英文原名与产地 → 再判断 Ribeye / Striploin / Sirloin',note:'音译名随地区改变；看英文原名、产地与实际切块更可靠。',cook:'先确认实际切块',src:['G','UK','AU']},
+    {id:'karubi',group:'容易混淆的范围名',name:'Karubi／カルビ',en:'日式烧肉菜单范围名',shape:'karubi',range:true,loc:'常见肋腹或排骨周围肉，也可能使用肩部肉。',route:'选不同适合烧肉的切块 → 修整薄切 → 按菜单命名',note:'“特上”是店家菜单分级；Karubi 不锁定单一肌肉。',cook:'烧肉',src:['J','K']}
+  ];
+  const REGIONS = {
+    chuck:'M188 126Q222 86 278 84L340 87 350 215 276 241 218 213Z',
+    rib:'M340 87L477 86 482 215 350 215Z',
+    loin:'M477 86L602 84 623 181 558 233 482 215Z',
+    rump:'M602 84Q661 79 716 97L706 183 623 181Z',
+    round:'M716 97Q763 106 780 143L769 223 740 262 696 259 659 222 623 181 706 183Z',
+    brisket:'M218 213L276 241 350 215 365 260Q312 272 271 262L236 244Z',
+    plate:'M350 215L482 215 558 233 548 273Q460 279 365 260Z',
+    flank:'M558 233L623 181 659 222 636 254 548 273Z',
+    fore:'M263 260L308 264 302 300 293 322 266 319 262 294Z',
+    hind:'M679 251L753 247Q726 277 752 321L745 340 721 336 713 318 688 282Z'
+  };
+  const SHAPES = {
+    strip:'M477 94L604 91 612 124 478 127Z',
+    tender:'M478 149Q544 133 633 136Q653 138 647 155Q584 171 510 166Z',
+    ribeye:'M342 94L476 94 478 128 348 132Z',
+    loinwhole:'M479 94L607 91 650 146 622 169 480 164Z',
+    ribbone:'M347 94L475 94 479 128 446 130Q477 181 458 227L447 224Q463 171 427 129L348 132Z',
+    chucktop:'M238 104Q286 86 341 94L347 132 270 136Z',
+    blade:'M261 148Q274 131 293 139L325 188Q329 206 315 215L291 209Z',
+    chucktender:'M237 129Q247 118 258 133L282 183Q278 195 269 184Z',
+    chucklower:'M298 146L343 137 352 206 317 227 291 208Z',
+    brisket:REGIONS.brisket,
+    niunan:'M222 217L274 244 352 217 482 218 622 190 653 226 635 252 550 272Q444 282 365 260Q315 271 271 262L236 243Z',
+    shortrib:'M322 171L475 163 492 236 369 253 325 233Z',
+    ribfingers:'M353 135Q378 183 368 219L376 219Q386 179 362 133Z M385 135Q414 181 402 223L411 224Q422 181 395 133Z M421 136Q449 183 437 222L447 225Q460 179 431 133Z',
+    flank:REGIONS.flank,
+    diaphragm:'M457 139Q519 157 546 258L557 263Q536 169 478 133Z',
+    hanger:'M458 135Q477 123 499 136L512 156Q490 165 474 154Z',
+    rump:REGIONS.rump,
+    rumpcap:'M620 92Q667 83 715 103L708 127Q667 113 635 120Z',
+    tritip:'M622 172L665 196 644 228Z',
+    knuckle:'M658 183Q681 171 699 203L695 254Q668 252 654 229Z',
+    round:REGIONS.round,
+    roundoutside:'M714 145Q746 135 761 169L750 230 716 251 701 224Z',
+    eyeround:'M756 158Q765 149 767 170L753 223 735 252Q724 254 729 242Z',
+    shanks:REGIONS.fore+' '+REGIONS.hind,
+    diaolong:'M319 102Q447 86 615 95L633 126Q473 136 331 136Z',
+    neck:'M199 118Q222 94 250 92L270 133 237 151Z',
+    foreshank:REGIONS.fore,
+    hindshank:REGIONS.hind,
+    chestfat:'M231 240Q296 264 359 250L363 263Q307 280 268 264Z',
+    plate:REGIONS.plate,
+    feiniu:'M342 94L604 91 616 127 350 133Z '+REGIONS.plate,
+    shalang:'M342 94L604 91 616 127 350 133Z',
+    karubi:REGIONS.plate+' M298 146L343 137 352 206 317 227 291 208Z'
+  };
+  const TARGETS = {strip:[546,110],tender:[575,150],ribeye:[411,110],loinwhole:[549,137],ribbone:[441,170],chucktop:[294,113],blade:[294,179],chucktender:[259,155],chucklower:[326,182],brisket:[300,252],niunan:[473,251],shortrib:[397,206],ribfingers:[411,183],flank:[589,233],diaphragm:[525,217],hanger:[485,146],rump:[660,139],rumpcap:[676,103],tritip:[645,196],knuckle:[679,218],round:[721,211],roundoutside:[734,191],eyeround:[750,204],shanks:[721,288],diaolong:[462,114],neck:[228,120],foreshank:[283,286],hindshank:[721,286],chestfat:[297,262],plate:[453,250],feiniu:[447,112],shalang:[482,110],karubi:[422,246]};
+  const regionDefault={chuck:'shibing',rib:'ribeye',loin:'strip',rump:'rump',round:'knuckle',brisket:'brisket',plate:'niunan',flank:'flank',fore:'sanhua',hind:'wuhua'};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const links=ids=>ids.map(id=>`<a href="${SOURCES[id].url}" target="_blank" rel="noopener">${SOURCES[id].name}</a>`).join(' · ');
+  const groups=[...new Set(DATA.map(d=>d.group))];
+  $('#ba-select').innerHTML=groups.map(g=>`<optgroup label="${g}">${DATA.filter(d=>d.group===g).map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</optgroup>`).join('');
+  let selected=DATA[0];
+  // The torso keeps the coordinate system of the original 43 location overlays.
+  const torso = 'M150 125 C201 101 211 80 262 76 Q290 70 338 80 C401 85 467 81 532 80 S627 73 649 75 Q687 74 717 89 C757 93 784 114 785 153 Q786 216 754 245 Q727 277 692 261 L644 244 Q607 270 538 278 C489 286 412 283 354 266 Q318 278 260 261 Q223 258 207 234 Q184 200 151 194Z';
+  const art = `
+    <defs>
+      <clipPath id="trunk"><path d="${torso}"/></clipPath>
+      <linearGradient id="coat" x2=".07" y2="1">
+        <stop stop-color="#93604a"/><stop offset=".1" stop-color="#a26848"/>
+        <stop offset=".32" stop-color="#8e5036"/><stop offset=".68" stop-color="#76402d"/>
+        <stop offset=".92" stop-color="#532f25"/><stop offset="1" stop-color="#3b241d"/>
+      </linearGradient>
+      <linearGradient id="leg"><stop stop-color="#512d24"/><stop offset=".46" stop-color="#925437"/><stop offset=".81" stop-color="#703d2c"/><stop offset="1" stop-color="#45251e"/></linearGradient>
+      <radialGradient id="shine" cx=".4" cy=".35" r=".65"><stop stop-color="#da9764" stop-opacity=".64"/><stop offset="1" stop-color="#874830" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ivory" x2=".6" y2="1"><stop stop-color="#fff7dd"/><stop offset=".55" stop-color="#e8c9a7"/><stop offset="1" stop-color="#966950"/></linearGradient>
+      <linearGradient id="nose" x2=".4" y2=".85"><stop stop-color="#dca18a"/><stop offset=".6" stop-color="#a36558"/><stop offset="1" stop-color="#794135"/></linearGradient>
+      <linearGradient id="ground"><stop stop-color="#563a28" stop-opacity="0"/><stop offset=".5" stop-color="#563a28" stop-opacity=".18"/><stop offset="1" stop-color="#563a28" stop-opacity="0"/></linearGradient>
+      <path id="hoof" d="M-10 -12 Q-24 -4 -24 3 Q-17 6 8 4 L7 -10Z" fill="#302620"/>
+      <pattern id="hair" width="34" height="23" patternUnits="userSpaceOnUse">
+        <path d="M0 1l8 4m13 8 6 3M12 18l5 3m9-18 5 2M3 12l3 2" fill="none" stroke="#e5bb88" stroke-opacity=".13" stroke-width=".6"/>
+      </pattern>
+    </defs>
+    <ellipse cx="478" cy="409" rx="380" ry="9" fill="url(#ground)"/>
+    <g fill="#49291f">
+      <path d="M264 232Q265 275 242 307L228 351 212 382 212 394 232 395Q232 378 253 353L271 323Q284 318 288 291L316 247Z"/>
+      <path d="M650 215Q630 250 639 276L664 313Q675 326 664 345L640 389 659 395Q672 371 694 350L704 329 734 232Z"/>
+      <path fill="#be9a78" d="M220 367L228 374 241 372 231 394 211 394Z M649 371L658 378 671 373 658 395 637 395Z"/>
+      <use href="#hoof" x="223" y="395"/><use href="#hoof" x="650" y="395"/>
+    </g>
+    <g class="swish">
+      <path d="M739 103C810 119 776 215 809 288" stroke="#512b1f" stroke-width="8" fill="none" vector-effect="none"/>
+      <path d="M743 103C811 119 782 222 812 285" stroke="#9b6245" stroke-width="3" fill="none" vector-effect="none"/>
+      <path d="M806 275 Q793 296 812 325L823 342 822 325 831 336 C816 306 832 307 806 275" fill="#39271f"/>
+      <path d="M808 283Q808 304 820 323M811 287Q821 297 821 311" fill="none" stroke="#805038"/>
+    </g>
+    <g class="breath">
+      <path d="${torso}" fill="url(#coat)"/>
+      <g clip-path="url(#trunk)">
+        <ellipse cx="457" cy="170" rx="184" ry="120" fill="url(#shine)"/>
+        <ellipse cx="693" cy="145" rx="112" ry="103" fill="url(#shine)"/>
+        <path d="M352 258 Q391 263 424 262L416 266 460 267 475 262 493 265 527 259 514 266 550 263 580 257 559 269 623 251 595 285 391 293Z" fill="url(#ivory)" opacity=".78"/>
+        <path d="M612 115 Q566 191 637 236 Q612 206 632 169 Q586 237 612 115M210 109 Q207 138 252 161 Q214 132 210 109" fill="#4b291c" opacity=".34"/>
+        <path d="M186 139Q236 171 243 219M223 119Q234 145 265 160M186 161Q201 166 232 213" stroke="#482319" stroke-opacity=".28" stroke-width="3" fill="none"/>
+        <path d="M249 80Q346 100 473 87L611 82" stroke="#e0a067" stroke-opacity=".36" stroke-width="3" fill="none"/>
+        <path d="${torso}" fill="url(#hair)"/>
+      </g>
+    </g>
+    <path d="M167 177Q180 205 191 220Q202 243 225 247Q239 264 261 252L237 214 218 176Z" fill="#673926"/>
+    <path d="M168 185Q186 220 201 233L212 233 225 247 246 251 235 235 232 240 209 214 198 211Z" fill="url(#ivory)"/>
+    <path d="M260 250 Q247 215 241 167 Q249 112 288 110 Q319 103 342 146 C363 200 325 213 308 266 L303 295 Q302 309 294 320 L288 361 291 376 285 398 264 399 267 379 265 365 266 317 Q257 302 263 286Z" fill="url(#leg)"/>
+    <path d="M239 167Q259 106 315 112Q356 126 346 194L316 236Q288 254 259 212Z" fill="url(#shine)"/>
+    <path d="M250 167Q254 218 281 234 Q255 225 250 167 M322 184Q333 208 303 243 Q321 211 322 184" fill="#482519" opacity=".4"/>
+    <path d="M659 222Q630 181 659 141 Q702 96 749 109 C802 134 779 213 755 248 L740 271Q735 295 752 320 Q755 331 744 345L737 374 741 385 734 400 712 399 715 379 721 349 Q724 333 710 317L688 283Q676 252 659 222" fill="url(#leg)"/>
+    <ellipse cx="713" cy="190" rx="71" ry="87" fill="url(#shine)"/>
+    <path d="M759 143Q771 193 740 232Q747 187 759 143 M667 170Q650 216 699 258 Q658 239 667 170" fill="#51291e" opacity=".46"/>
+    <path fill="url(#ivory)" d="M265 348L271 353 278 346 283 354 290 349 288 362 291 376 285 398 264 399 267 379 265 365Z M719 360L725 363 733 355 739 360 737 374 741 385 734 400 712 399 715 379Z"/>
+    <use href="#hoof" x="277" y="404"/><use href="#hoof" x="726" y="404"/>
+    <path d="M264 398L260 406M713 398L709 406" stroke="#b19575" fill="none"/>
+    <g class="nod">
+      <path d="M124 119Q86 108 92 83Q101 102 144 98" fill="url(#ivory)" stroke="#70503a"/>
+      <path d="M120 116Q84 91 72 114Q89 137 116 130Z" fill="#503027"/>
+      <path d="M208 143 Q196 131 173 111 Q163 90 131 95 Q106 99 104 122L94 141 66 168Q41 181 52 201 L78 215 105 206 126 211Q151 215 175 193L205 184" fill="url(#coat)"/>
+      <path d="M133 101Q101 103 104 124 L92 145 58 174 63 195Q92 211 122 194L146 170 134 167 147 159 125 158Q105 143 133 138L145 129 140 116 155 111 135 110 148 102Z" fill="url(#ivory)"/>
+      <path d="M117 101Q115 94 124 89L123 95 135 87 134 94Q149 86 158 103L148 101 150 108Q125 100 110 113Z" fill="#eed8b5"/>
+      <path d="M148 110C142 92 170 96 177 68 Q184 100 163 115Z" fill="url(#ivory)" stroke="#674532"/>
+      <g class="flick"><path d="M155 124Q175 93 218 111Q211 139 177 143Z" fill="#673722"/><path d="M163 125Q188 108 211 115Q191 136 173 137Z" fill="#b97658"/><path d="M167 127L197 119 179 131Z" fill="#4d2a1e"/></g>
+      <path d="M108 139Q116 124 137 134L130 149 118 150Z" fill="#7a4130"/>
+      <g class="blink"><path d="M112 140Q120 130 131 137Q124 148 112 140Z" fill="#221813"/><circle cx="120" cy="138" r="2" fill="#fff7dd"/></g>
+      <path d="M147 149 Q169 158 149 183Q168 172 174 151Z" fill="#a76a45"/>
+      <g class="chew">
+        <path d="M60 190Q87 210 119 192L144 201 Q130 216 106 208L84 218Q57 220 60 190" fill="url(#ivory)"/>
+        <path d="M52 176Q69 167 88 186Q99 203 78 212 Q52 215 44 197 Q41 184 52 176" fill="url(#nose)"/>
+        <path d="M46 187Q53 176 58 184L54 191ZM65 190Q61 177 78 189Q82 197 69 197Z" fill="#452922"/>
+        <path d="M51 201Q63 211 85 206L98 202" fill="none" stroke="#482820" stroke-width="1.4"/>
+      </g>
+    </g>`;
+  const names = {chuck:'肩颈',rib:'肋背',loin:'腰背',rump:'臀腰',round:'后腿',brisket:'前胸',plate:'肋腹',flank:'腹胁',fore:'前腱',hind:'后腱'};
+  const leg = id => id === 'fore' || id === 'hind';
+  function mapMarkup(w,item) {
+    const s=(w-8)/858, top=44, h=top+363*s+40;
+    const X=x=>4+x*s, Y=y=>top+(y-60)*s;
+    const labels=[['chuck',267,132,.22],['rib',410,124,.43],['loin',551,119,.62],['rump',662,122,.8],
+                  ['brisket',248,239,.17],['plate',433,246,.44],['flank',594,233,.64],['hind',723,281,.89]];
+    const callouts=labels.map(([id,x,y,f],i)=>{
+      const tx=w*f, up=i<4, ty=up?21:h-8, endY=up?ty+9:ty-16;
+      return `<g class="map-key" data-key="${id}"><path d="M${tx} ${endY} L${X(x)} ${up?Y(68):Y(418)} V${Y(y)}" class="leader"/>
+        <circle cx="${X(x)}" cy="${Y(y)}" r="2" fill="#f4dab2"/>
+        <rect x="${tx-21}" y="${ty-20}" width="42" height="32" fill="transparent"/>
+        <text x="${tx}" y="${ty}" text-anchor="middle">${names[id]}</text></g>`;
+    }).join('');
+    const target=TARGETS[item.shape], inner=item.inside||item.range;
+    const zones=Object.entries(REGIONS).map(([id,p]) =>
+      `<path class="cow-region" data-region="${id}" d="${p}" ${leg(id)?'':'clip-path="url(#trunk)"'}><title>${names[id]}</title></path>`
+    ).join('');
+    return {h,html:`<title>${esc(item.name)}在牛身上的大致位置</title><desc>${esc(item.loc)} 牛头朝左，标注仅供定位。</desc>
+      <g transform="translate(4 ${top-60*s}) scale(${s})">
+        <g class="animal" aria-hidden="true">${art}</g>
+        ${zones}
+        <path class="cut-highlight ${inner?'inner-cut':''}" d="${SHAPES[item.shape]}" ${/shank/.test(item.shape)?'':'clip-path="url(#trunk)"'}/>
+      </g>${callouts}
+      <circle class="cut-point" cx="${X(target[0])}" cy="${Y(target[1])}" r="4" fill="#853515" stroke="#fff3d9" stroke-width="1.4" pointer-events="none"/>`};
+  }
+  function drawMap(){
+    const svg=$('#ba-map'),w=svg.clientWidth;
+    if(!w || $('#ba-map-panel').hidden) return;
+    const result=mapMarkup(w,selected);
+    // Keep the animal's motion continuous when selecting a different location.
+    if(svg.dataset.width===String(w)){
+      const next=document.createElementNS(svg.namespaceURI,'svg');
+      next.innerHTML=result.html;
+      for(const selector of ['title','desc','.cut-highlight','.cut-point']){
+        svg.querySelector(selector).replaceWith(next.querySelector(selector));
+      }
+      return;
+    }
+    svg.setAttribute('viewBox',`0 0 ${w} ${result.h}`);
+    svg.style.height=result.h+'px';
+    svg.innerHTML=result.html;
+    svg.dataset.width=w;
+  }
+  $('#ba-map').addEventListener('click',e=>{
+    const hit=e.target.closest('[data-region],[data-key]');
+    if(hit) choose(regionDefault[hit.dataset.region || hit.dataset.key]);
+  });
+  const pause = $('#ba-motion');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotion(paused) {
+    root.classList.toggle('still',paused);
+    pause.textContent=paused?'播放牛身动画':'暂停牛身动画';
+  }
+  setMotion(reduce.matches);
+  reduce.addEventListener('change',e => setMotion(e.matches));
+  pause.onclick=()=>setMotion(!root.classList.contains('still'));
+
+  function choose(id){
+    selected=DATA.find(d=>d.id===id)||DATA[0];$('#ba-select').value=selected.id;
+    $('#ba-name').textContent=selected.name;$('#ba-en').textContent=selected.en;
+    $('#ba-location').textContent='位置｜'+selected.loc;$('#ba-route').textContent='分切｜'+selected.route;
+    $('#ba-note').textContent=selected.note;$('#ba-cook').textContent='常见做法｜'+selected.cook;$('#ba-source').innerHTML=links(selected.src);
+    drawMap();
+  }
+  const line=(x1,y1,x2,y2,cls='leader')=>`<path class="${cls}" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+  const txt=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+  const arrow=(x1,y1,x2,y2)=>`<path class="leader" marker-end="url(#ba-arrow)" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+  function loinDrawing(kind){
+    if(kind==='whole')return '<path class="diagram-ink" d="M15 34Q30 13 100 25L112 70Q78 88 28 74Z"/><path class="diagram-other" d="M127 62Q161 49 178 71Q181 101 148 110Q128 105 128 89Z"/><path class="diagram-bone" d="M111 15L122 15 125 67 157 64 159 76 124 82 124 125 112 125 111 81 92 82 91 72 110 66Z"/><path class="diagram-fat" d="M15 34Q28 13 100 25L102 32Q40 24 20 44Z"/>';
+    if(kind==='separate')return '<path class="diagram-ink" d="M9 29Q43 14 95 29L99 65Q52 78 13 65Z"/><path class="diagram-other" d="M143 46Q176 47 179 75Q172 104 146 101Q121 89 127 66Z"/><path class="diagram-fat" d="M9 29Q43 14 95 29L96 36Q46 24 11 39Z"/>';
+    return '<path class="diagram-ink" d="M20 34Q45 15 103 25L113 77Q67 90 24 73Z"/><path class="diagram-other" d="M128 68Q161 57 174 80Q173 106 147 110Q128 104 127 89Z"/><path class="diagram-bone" d="M112 20L122 20 125 69 157 66 158 78 125 83 126 119 114 119 111 83 97 84 96 74 111 69Z"/>';
+  }
+  function ribDrawing(kind){
+    const meat='<path class="diagram-ink" d="M29 38Q65 13 105 33Q124 52 115 85Q97 111 63 105Q27 102 23 74Z"/><ellipse class="diagram-ink" cx="70" cy="64" rx="30" ry="23"/><path class="diagram-fat" d="M30 41Q69 21 101 35L104 41Q65 31 37 48Z"/>';
+    const bone=kind==='boneless'?'':`<path class="diagram-bone" d="M108 85Q137 75 ${kind==='long'?'177 22':'144 57'}L${kind==='long'?'185 26':'151 64'}Q142 93 116 99Z"/>`;
+    return bone+meat;
+  }
+  function bladeDrawing(kind){
+    if(kind==='whole')return '<path class="diagram-ink" d="M15 29Q91 11 178 33L173 100Q82 116 17 94Z"/><path class="diagram-fat" d="M16 63Q101 55 177 64L175 72Q96 64 17 72Z"/><path class="diagram-cut" d="M16 66L177 67"/>';
+    if(kind==='split')return '<path class="diagram-ink" d="M13 20Q95 8 176 25L171 48Q90 41 15 51Z"/><path class="diagram-ink" d="M15 88Q96 78 176 89L174 114Q90 125 16 112Z"/><path class="diagram-fat" d="M15 67Q95 60 174 67L173 71Q92 65 16 72Z"/>';
+    return '<path class="diagram-ink" d="M16 35Q54 25 93 38L90 76Q49 86 17 72Z"/><path class="diagram-ink" d="M112 58Q148 44 180 58L177 97Q139 108 112 96Z"/>';
+  }
+  function ribsDrawing(kind){
+    if(kind==='flanken')return '<path class="diagram-ink" d="M14 42Q98 31 181 43L180 90Q93 100 15 88Z"/>'+[42,95,148].map(x=>`<ellipse class="diagram-bone" cx="${x}" cy="66" rx="15" ry="11"/>`).join('');
+    const base='<path class="diagram-ink" d="M20 19L173 22 177 116 20 112Z"/>'+[47,95,144].map(x=>`<path class="diagram-bone" d="M${x-5} 20L${x+4} 21 ${x+10} 113 ${x} 114Z"/>`).join('');
+    return base+(kind==='cross'?'<path class="diagram-cut" d="M8 54L187 55M8 80L187 81"/>':'<path class="diagram-cut" d="M71 10L76 125M119 10L125 125"/>');
+  }
+  function grainDrawing(kind){
+    if(kind==='seam')return '<path class="diagram-ink" d="M13 30Q49 12 93 31L87 101Q47 115 13 97Z"/><path class="diagram-other" d="M107 31Q151 11 180 34L180 99Q141 118 106 98Z"/><path class="diagram-cut" d="M99 18L97 116"/>';
+    let b='<path class="diagram-ink" d="M18 28L179 28 179 110 18 110Z"/>';
+    for(let y=39;y<=99;y+=12)b+=`<path class="diagram-grain" d="M24 ${y}L173 ${y}"/>`;
+    return b+(kind==='across'?'<path class="diagram-cut" d="M67 16L67 121M127 16L127 121"/>':'<path class="diagram-cut" d="M7 70L189 70"/>');
+  }
+  const DEMOS={
+    loin:{title:'同一段腰部的两条分切路线',panels:[['whole','带骨腰部截面','外脊在外，里脊在内'],['separate','路线 A：先去骨','分开切成西冷与菲力'],['tbone','路线 B：保骨横切','得到 T 骨式牛排']],fn:loinDrawing,note:'同一块短腰可选不同分割路线；美式 Porterhouse 的里脊部分通常更大。图形为结构示意。',src:['C','U','AU'],branch:true},
+    rib:{title:'改变留骨方式，改变成品名称',panels:[['boneless','去骨：肋眼','Ribeye'],['short','留骨：带骨肋眼','Bone-in ribeye'],['long','留长骨：战斧','Tomahawk']],fn:ribDrawing,note:'三种都来自肋背部。战斧的长骨是肋骨；T 骨的 T 形骨来自腰椎。',src:['R'],alternatives:true},
+    blade:{title:'板腱的中央筋膜怎样处理',panels:[['whole','板腱整块','中央有筋膜'],['split','沿中筋分开','剔除中央筋膜'],['steak','再分份','Flat iron']],fn:bladeDrawing,note:'如果直接横切板腱，中央筋线仍在；Flat iron 的关键是先把这层筋膜去除。',src:['F','A']},
+    ribs:{title:'锯切方向决定骨头的样子',panels:[['along','顺着肋骨分开','块状短肋'],['cross','横跨多根肋骨','示意锯切线'],['flanken','成品切面','牛仔骨 / Flanken']],fn:ribsDrawing,note:'短肋可按不同方向分切。牛仔骨里几颗小骨截面，是横切多根肋骨的结果。',src:['U'],alternatives:true},
+    grain:{title:'拆分肉块与上桌切片，是两件事',panels:[['seam','先沿肌间缝分肉','得到完整肉块'],['along','顺纹下刀','每片保留较长纤维'],['across','横纹下刀','把长纤维切短']],fn:grainDrawing,note:'“横纹”相对于肌纤维方向；不是固定相对牛身横切。中、右两图是切片方向对照。',src:['G','Q','Z'],alternatives:true}
+  };
+  function demoMarkup(w,key,prefix='ba-arrow'){
+    let d=DEMOS[key], narrow=w<560, h=narrow?500:275;
+    let markup=`<title>${d.title}</title><desc>${d.note}</desc><defs><marker id="${prefix}" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="var(--muted-foreground)"/></marker></defs>`;
+    if(narrow){
+      const geom=Math.min(170,w*.48), sc=geom/195;
+      const compact={loin:[['带骨腰部','外脊＋骨＋里脊'],['A：去骨','西冷与菲力'],['B：保骨横切','T 骨式牛排']],rib:[['去骨','肋眼'],['保留肋骨','带骨肋眼'],['保留长肋骨','战斧']],blade:[['板腱整块','中间有筋膜'],['沿中筋分开','剔除中筋'],['再分份','Flat iron']],ribs:[['顺骨分开','块状短肋'],['横跨肋骨','示意锯切线'],['切面出现小骨','牛仔骨']],grain:[['沿肌间缝拆分','得到完整肉块'],['顺纹切片','长纤维'],['横纹切片','短纤维']]};
+      d.panels.forEach((p,i)=>{const y=18+i*162,l=compact[key][i];markup+=`<g transform="translate(0 ${y}) scale(${sc})">${d.fn(p[0])}</g>`+txt(geom+12,y+40,l[0],'start')+txt(geom+12,y+66,l[1],'start');if(i<2&&!d.alternatives&&!d.branch)markup+=arrow(geom*.5,y+125,geom*.5,y+151).replace('ba-arrow',prefix);});
+    }else{
+      const col=w/3, sc=Math.min(1,(col-22)/195);
+      d.panels.forEach((p,i)=>{const x=col*i+(col-195*sc)/2;markup+=`<g transform="translate(${x} 37) scale(${sc})">${d.fn(p[0])}</g>`+txt(col*(i+.5),205,p[1])+txt(col*(i+.5),231,p[2]);if(i<2&&!d.alternatives&&!d.branch)markup+=arrow(col*(i+1)-14,105,col*(i+1)+12,105).replace('ba-arrow',prefix);});
+    }
+    return {html:markup,h};
+  }
+  function drawDemo(){let svg=$('#ba-cut-diagram'),w=svg.clientWidth||700,key=$('#ba-demo').value,result=demoMarkup(w,key);svg.setAttribute('viewBox',`0 0 ${w} ${result.h}`);svg.style.height=result.h+'px';svg.innerHTML=result.html;$('#ba-demo-caption').textContent=DEMOS[key].note;$('#ba-demo-source').innerHTML=links(DEMOS[key].src);$('#ba-cut-key').hidden=key!=='loin';}
+  $('#ba-select').addEventListener('change',e=>choose(e.target.value));$('#ba-demo').addEventListener('change',drawDemo);
+  let lastSize='';
+  const observer=new ResizeObserver(()=>{
+    const size=root.clientWidth+':'+$('#ba-cut-panel').hidden;
+    if(size===lastSize) return;
+    lastSize=size;
+    if($('#ba-cut-panel').hidden) drawMap(); else drawDemo();
+  });
+  observer.observe(root);
+  observer.observe($('#ba-map-panel'));
+  window.addEventListener('beforeprint',drawMap);
+
+  choose('strip');drawDemo();
+  root.beefAtlas={DATA,SOURCES,DEMOS,mapMarkup,demoMarkup,choose,drawMap,drawDemo,links};
+})();
+</script>
+<script id="codex-visualization-tabs">
+(() => {
+  const selector = '.nav[role="tablist"] [role="tab"]';
+  const disabled = ':disabled,[aria-disabled="true"]';
+  const selectTab = (selected) => {
+    const panelId = selected.getAttribute("aria-controls");
+    for (const tab of selected.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
+      const active = tab === selected;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      const id = tab.getAttribute("aria-controls");
+      const panel = id && document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden && selected.id) {
+          panel.setAttribute("aria-labelledby", selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) => {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === "click") {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'),
+    ).filter((candidate) => !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll('.nav[role="tablist"]')) {
+    const selected =
+      list.querySelector('[role="tab"][aria-selected="true"]') ??
+      list.querySelector('[role="tab"].active') ??
+      list.querySelector('[role="tab"]');
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener("click", interact);
+  document.addEventListener("keydown", interact);
+})();
+</script><section class="reference"><h2>完整名称对照</h2><p>按身体区域与餐饮体系分组。“近似”“范围名”表示不能当成严格同义词；图上的高亮是教学定位，不是统一的下刀边界。</p><h3>西式牛排</h3><div class="table-responsive"><table class="table"><thead><tr><th>名称与常见外文</th><th>位置与分切</th><th>辨认要点／常见做法</th></tr></thead><tbody><tr><td><strong>西冷／外脊／纽约客</strong><br>Striploin → Strip steak / New York strip</td><td>腰背外侧，沿腰椎上方；在肋眼后面。<br><span class="muted">腰部去骨 → 取外脊长条 → 横切成西冷牛排</span></td><td>英澳 Sirloin 常指这一带；美式 Sirloin 是更靠后的臀腰区。<br>做法：煎、烤；也可切薄片<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-UK">[UK]</a> <a href="#source-AU">[AU]</a></span></td></tr><tr><td><strong>菲力／里脊／牛柳</strong><br>Tenderloin → Filet mignon / Fillet steak</td><td>腰椎腹侧的深层长条肌肉，藏在身体里面。<br><span class="muted">腰部内侧取出整条里脊 → 修膜 → 横切成菲力</span></td><td>与西冷有内外位置关系；不是西冷后面接着的另一段。<br>做法：煎、烤、快炒<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a> <a href="#source-AU">[AU]</a></span></td></tr><tr><td><strong>肋眼／眼肉／肉眼</strong><br>Ribeye；澳洲 Scotch fillet / Cube roll</td><td>肋骨靠背脊的一端，在肩颈肉与外脊之间。<br><span class="muted">肋背部 → 去骨眼肉整条 → 横切成肋眼牛排</span></td><td>“眼”描述切块外观；Scotch fillet 指肋眼，不是菲力。<br>做法：煎、烤<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-A">[A]</a> <a href="#source-AU">[AU]</a></span></td></tr><tr><td><strong>T 骨／丁骨</strong><br>T-bone steak</td><td>腰部同一截面，包含外脊、腰椎骨与部分里脊。<br><span class="muted">保留腰椎与两侧相邻肉 → 横切 → T 骨牛排</span></td><td>它是天然相连的一片；“T”来自腰椎截面，不是一根肋骨。<br>做法：煎、烤；两侧肉厚薄不同<br><span class="source-refs">来源：<a href="#source-C">[C]</a> <a href="#source-U">[U]</a> <a href="#source-AU">[AU]</a></span></td></tr><tr><td><strong>红屋牛排（美式）</strong><br>Porterhouse steak — US</td><td>美式短腰部较靠后，里脊截面通常更大。<br><span class="muted">带骨短腰部后段 → 横切 → 较大里脊份额的 T 骨式牛排</span></td><td>澳洲 Porterhouse 也常指无骨西冷；要先看国家和实物。<br>做法：煎、烤<br><span class="source-refs">来源：<a href="#source-U">[U]</a> <a href="#source-AU">[AU]</a></span></td></tr><tr><td><strong>战斧牛排</strong><br>Tomahawk / Long-bone ribeye</td><td>肋背部，与肋眼同一区域，连着一根长肋骨。<br><span class="muted">肋部保留长肋骨 → 修去骨端附肉 → 分切成战斧</span></td><td>名称主要描述保骨与修整形式，不是独立肌肉或品质等级。<br>做法：烤、煎后入炉<br><span class="source-refs">来源：<a href="#source-R">[R]</a></span></td></tr></tbody></table></div><h3>肩颈与肩胛</h3><div class="table-responsive"><table class="table"><thead><tr><th>名称与常见外文</th><th>位置与分切</th><th>辨认要点／常见做法</th></tr></thead><tbody><tr><td><strong>上脑</strong><br>High rib；与 Chuck eye / Chuck roll 有相关区域</td><td>颈后至前段胸背，在眼肉前面。<br><span class="muted">肩颈背大区 → 剔取前段背肉 → 分切</span></td><td>上脑不是脑；整个 Chuck 区更大，不能与上脑完全划等号。<br>做法：按筋膜与厚薄选择煎、涮、炖<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>板腱／牡蛎肉</strong><br>Top blade / Oyster blade；日式 Misuji（ミスジ）相关</td><td>肩胛骨附近的一块肉，典型切面有中央筋膜。<br><span class="muted">肩部按肌肉缝分出板腱 → 带中央筋膜横切</span></td><td>常见板腱牛排保留中筋；与去筋后的 Flat iron 要区分。<br>做法：煎、烤、薄切；关注中筋<br><span class="source-refs">来源：<a href="#source-A">[A]</a> <a href="#source-F">[F]</a> <a href="#source-J">[J]</a></span></td></tr><tr><td><strong>Flat iron／去筋板腱牛排</strong><br>Flat iron steak</td><td>同样来自肩胛附近的板腱来源肉块。<br><span class="muted">整块板腱沿中筋分开 → 去掉中筋 → 再切份</span></td><td>关键差别是去筋工序；肩部也能分出适合快煎的嫩肉。<br>做法：煎、烤、快炒<br><span class="source-refs">来源：<a href="#source-F">[F]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>辣椒条／嫩肩肉</strong><br>Chuck tender；日式 Togarashi</td><td>肩胛骨周围，一块细长、外形似辣椒的肌肉。<br><span class="muted">沿肩部天然肉缝 → 分出冈上肌肉块 → 修整</span></td><td>又可见“小里脊”俗名，但它不是真正的 Tenderloin。<br>做法：薄切或炖煮，按修筋情况处理<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-J">[J]</a></span></td></tr><tr><td><strong>肩胛翼板类／Zabuton</strong><br>Chuck flap；ザブトン</td><td>肩颈肉靠肋骨一侧的肩部区域。<br><span class="muted">肩部大分割 → Chuck flap 类分切 → 烧肉片</span></td><td>日式菜单可作特上 Karubi；不能与板腱／Misuji 混为同块。<br>做法：薄切烧烤<br><span class="source-refs">来源：<a href="#source-J">[J]</a> <a href="#source-K">[K]</a></span></td></tr></tbody></table></div><h3>前胸、肋腹与腹胁</h3><div class="table-responsive"><table class="table"><thead><tr><th>名称与常见外文</th><th>位置与分切</th><th>辨认要点／常见做法</th></tr></thead><tbody><tr><td><strong>牛胸肉／美式烟熏胸肉</strong><br>Brisket</td><td>前胸下方、靠胸骨与前腿之间。<br><span class="muted">前胸大块 → 按规格修整与分开肌层 → 炖烤</span></td><td>英文 Brisket 是前胸分割，不代表所有中文牛腩。<br>做法：炖、焖、低温长时烟熏<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>牛腩</strong><br>中文市场范围名；没有唯一英文</td><td>通常指腹部、近肋一带带筋带脂的肉；销售范围会变化。<br><span class="muted">依具体规格取胸、肋腹或腹胁相关肉 → 修整 → 切块</span></td><td>可遇到 Brisket、Plate、Flank 等不同货源，不能互相视为同一块。<br>做法：常用于炖、焖、咖喱<br><span class="source-refs">来源：<a href="#source-N">[N]</a> <a href="#source-G">[G]</a></span></td></tr><tr><td><strong>牛小排／短肋</strong><br>Short ribs</td><td>肋骨与附着肉，可来自肩肋、肋区或肋腹区的相应切块。<br><span class="muted">带肉肋排 → 按肋骨分块或去骨 → 牛小排</span></td><td>不是只有一个固定大小；骨位、留肉和修整规格影响外观。<br>做法：厚块炖烤；薄切烧烤<br><span class="source-refs">来源：<a href="#source-U">[U]</a> <a href="#source-C">[C]</a></span></td></tr><tr><td><strong>牛仔骨／横切牛小排</strong><br>Flanken-style short ribs</td><td>来源仍是带肉短肋，只是锯切方向不同。<br><span class="muted">横着锯过多根肋骨 → 薄片中出现数颗骨截面</span></td><td>它是切法和商品形态；没有一块独立叫“牛仔骨”的肌肉。<br>做法：薄片煎烤<br><span class="source-refs">来源：<a href="#source-U">[U]</a></span></td></tr><tr><td><strong>肋条／肋间肉</strong><br>Rib fingers / Intercostal meat</td><td>相邻肋骨之间的条状肉。<br><span class="muted">沿一根根肋骨之间剔肉 → 形成肉条</span></td><td>不等于整块去骨牛小排；商品“肋条”也应核对具体规格。<br>做法：炖、烤<br><span class="source-refs">来源：<a href="#source-J">[J]</a> <a href="#source-U">[U]</a></span></td></tr><tr><td><strong>腹胁牛排</strong><br>Flank steak</td><td>后腹壁，腰部下方、后腿前方。<br><span class="muted">后腹壁分出扁平肌肉 → 去膜 → 跨纤维切片</span></td><td>它不是所有牛腩的英文；也不是 Skirt 或 Hanger。<br>做法：快烤后逆纹切，或薄切炒<br><span class="source-refs">来源：<a href="#source-C">[C]</a> <a href="#source-A">[A]</a> <a href="#source-U">[U]</a></span></td></tr><tr><td><strong>外裙／Outside skirt</strong><br>Outside skirt；Harami 常见相关</td><td>横膈膜靠肋腹一侧的肌肉部分，处于身体内部。<br><span class="muted">横膈膜分出外裙肉 → 去膜 → 逆纹切片</span></td><td>日式 Harami 常指这一类横膈膜肉，也可能广义合称；内裙是另一块肉。<br>做法：煎烤、逆纹切<br><span class="source-refs">来源：<a href="#source-U">[U]</a> <a href="#source-H">[H]</a> <a href="#source-J">[J]</a></span></td></tr><tr><td><strong>内裙／Inside skirt</strong><br>Inside skirt</td><td>肋腹壁内侧的腹横肌，属于腹壁肌肉。<br><span class="muted">肋腹壁内侧分出肌肉 → 去膜 → 逆纹切片</span></td><td>外裙来自横膈膜，内裙来自腹壁；不能只凭“裙边肉”三个字判断。<br>做法：煎烤、逆纹切<br><span class="source-refs">来源：<a href="#source-U">[U]</a> <a href="#source-J">[J]</a></span></td></tr><tr><td><strong>Hanger／横膈膜厚肉</strong><br>Hanging tender / Onglet；日式 Sagari（サガリ）</td><td>横膈膜靠脊柱附着的较厚部分，位置在身体内部。<br><span class="muted">取横膈膜厚肉 → 修掉中央结缔组织 → 分切</span></td><td>英文虽有“hanging”，也不能把它翻成潮汕“吊龙”。<br>做法：快煎烤，逆纹切<br><span class="source-refs">来源：<a href="#source-U">[U]</a> <a href="#source-S">[S]</a> <a href="#source-A">[A]</a></span></td></tr></tbody></table></div><h3>臀腰、后腿与牛腱</h3><div class="table-responsive"><table class="table"><thead><tr><th>名称与常见外文</th><th>位置与分切</th><th>辨认要点／常见做法</th></tr></thead><tbody><tr><td><strong>臀肉／臀腰肉／尾龙扒</strong><br>Rump（各体系边界有差异）</td><td>后躯上部、靠近髋部与股骨上端。<br><span class="muted">臀腰大块 → 顺筋膜分肌 → 牛排、片或块</span></td><td>与整个后大腿 Round 不同；澳式 Rump 与美式 Sirloin 不完全重合。<br>做法：煎烤、切片炒<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>美式上臀腰肉</strong><br>Top sirloin；日式 Ranpu（ランプ）常见相关</td><td>短腰后方、更靠臀部的上层肉。<br><span class="muted">美式 Sirloin 大区 → Top sirloin → 牛排</span></td><td>美国标签 Top sirloin 不能直接当作 Striploin／西冷。<br>做法：煎、烤<br><span class="source-refs">来源：<a href="#source-C">[C]</a> <a href="#source-J">[J]</a></span></td></tr><tr><td><strong>臀腰盖／Picanha</strong><br>Rump cap / Coulotte / Top sirloin cap</td><td>臀腰部较表层的盖肉，常保留脂肪盖。<br><span class="muted">臀腰块分出盖肉 → 修整 → 烤肉或牛排</span></td><td>日式 Ichibo（イチボ）有相近取肉区；各体系修整边界不完全一致。<br>做法：烤、烧肉<br><span class="source-refs">来源：<a href="#source-C">[C]</a> <a href="#source-J">[J]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>臀腰三角肉／Tri-tip</strong><br>Bottom sirloin tri-tip</td><td>臀腰下方、后腿前上方的三角形肉块。<br><span class="muted">臀腰下部 → 分出三角肉 → 整烤或切牛排</span></td><td>“三角肉”有多个地方用法，英文 Tri-tip 能进一步明确。<br>做法：整烤、切片；注意纹理变化<br><span class="source-refs">来源：<a href="#source-C">[C]</a> <a href="#source-U">[U]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>牛霖／和尚头／膝圆</strong><br>Knuckle；美式 Sirloin tip</td><td>后大腿前方及两侧，膝关节上方的肌肉群。<br><span class="muted">后腿去骨 → 沿肌间缝取出圆形肉块 → 再分肌</span></td><td>Sirloin tip 的名字容易误导：它来自后腿，不是西冷尖端。<br>做法：切片炒、炖、烤<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>米龙／针扒</strong><br>Topside / Inside round</td><td>后腿内侧的较大肉块。<br><span class="muted">后腿去骨 → 顺内侧肌肉缝分出 → 切片或块</span></td><td>属于后腿肉；英文各市场切割范围略有不同。<br>做法：薄切、炖焖、烤后薄切<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a></span></td></tr><tr><td><strong>大黄瓜条／烩扒</strong><br>Outside flat</td><td>后大腿外侧的宽长肉块。<br><span class="muted">后腿外侧分肉 → 与小黄瓜条分开 → 修整</span></td><td>和小黄瓜条相邻，但形状、肌肉与分割规格不同。<br>做法：炖焖、烤后薄切<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a></span></td></tr><tr><td><strong>小黄瓜条／鲤鱼管</strong><br>Eye of round</td><td>后腿后侧，一条细长圆管状的肉。<br><span class="muted">后腿肌间分割 → 取出半腱肌为主的长条 → 分切</span></td><td>既不是里脊，也不是 Ribeye；英文都含 eye 不代表同部位。<br>做法：卤、炖、烤后薄切<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a></span></td></tr><tr><td><strong>牛腱／牛展</strong><br>Shank / Shin</td><td>前后小腿的肌肉群，肉与结缔组织相间。<br><span class="muted">腿部去骨 → 牛腱；保骨横切 → 带骨牛腱圈</span></td><td>牛腱是肌肉加筋膜，不等于纯牛蹄筋。<br>做法：卤、炖、焖<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-C">[C]</a> <a href="#source-A">[A]</a></span></td></tr><tr><td><strong>金钱腱／金钱展</strong><br>Golden coin（需核对供应商规格）</td><td>腿部腱肉进一步细分的筋花肉块；前后腿用法会变化。<br><span class="muted">腿部大块 → 分离特定小肌肉 → 修筋成条</span></td><td>例如乌拉圭 INAC 的 Golden Coin 指后腿特定肌肉；地方叫法不一定相同，也不必然等于五花趾。<br>做法：卤、炖；适当规格可薄切涮<br><span class="source-refs">来源：<a href="#source-I">[I]</a> <a href="#source-G">[G]</a></span></td></tr></tbody></table></div><h3>潮汕火锅</h3><div class="table-responsive"><table class="table"><thead><tr><th>名称与常见外文</th><th>位置与分切</th><th>辨认要点／常见做法</th></tr></thead><tbody><tr><td><strong>吊龙</strong><br>潮汕背脊取肉名；无唯一西式译名</td><td>背脊沿脊柱延伸的一长条肉。<br><span class="muted">背脊部剔出长条 → 修整 → 逆纹薄切</span></td><td>地方文献“里脊”的用法不等于西式 Tenderloin；不直接对应西冷、菲力或 Hanger。<br>做法：薄切涮煮<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a> <a href="#source-B">[B]</a></span></td></tr><tr><td><strong>吊龙伴</strong><br>吊龙相邻或带肥部分的地方名</td><td>吊龙带肥的一侧／相关部分，取法有店家差异。<br><span class="muted">背脊分割 → 保留或另分带肥部分 → 薄切</span></td><td>不把它固定译成菲力；要看该店实际切块。<br>做法：薄切涮煮<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>匙柄</strong><br>潮汕肩部取肉名</td><td>前躯肩胛附近的匙肉区域，常见切面中间有较粗筋。<br><span class="muted">肩部分肌取肉 → 保留典型筋线 → 逆纹薄切</span></td><td>常与板腱作近似对照，但仅凭一条中筋不能保证所有店规格完全相同。<br>做法：薄切涮煮，偏弹韧<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>匙仁／匙皮</strong><br>潮汕肩胛周围取肉名</td><td>脖仁下方的肩胛周边，肉间常有细筋。<br><span class="muted">肩部沿筋膜分层 → 分出相关肉块 → 薄切</span></td><td>潮州标准将匙皮列为匙仁别名；也有店把上下层分开卖。<br>做法：薄切涮煮<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a> <a href="#source-B">[B]</a></span></td></tr><tr><td><strong>脖仁／雪花（潮汕语境）</strong><br>后颈肩背取肉名</td><td>后颈靠肩背上部。<br><span class="muted">颈背部精选带脂纹肉块 → 逆纹薄切</span></td><td>一般市场说“雪花”只是脂肪纹理描述，其他部位也能有雪花。<br>做法：薄切涮煮<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>三花趾</strong><br>前腱子芯的地方细分</td><td>前小腿牛腱内部的芯肉，筋与肉交织。<br><span class="muted">前腱 → 分出腱子芯 → 逆纹切片</span></td><td>“趾”不是牛脚趾；也不用按每片必须三条筋去辨认。<br>做法：薄切涮煮，也可卤炖<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>五花趾／五花腱</strong><br>后腿内侧腱肉的地方细分</td><td>后腿内侧筋花较丰富的腱肉部分。<br><span class="muted">后腿腱肉 → 分出筋花肉块 → 逆纹切片</span></td><td>不是牛脚趾，也不是猪五花肉那种按脂肪层命名的切块。<br>做法：薄切涮煮，也可卤炖<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>胸口朥／胸口油</strong><br>前胸富脂与结缔组织部分</td><td>牛前胸下方。<br><span class="muted">前胸分出黄白色富脂部分 → 修整 → 片切</span></td><td>它不是完整 Brisket 的同义词，也不宜当作软骨来记。<br>做法：涮煮，口感有韧性<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>肥胼／双层肉</strong><br>腹部带脂夹层肉的地方名</td><td>腹部夹层，瘦肉与一层脂肪相伴。<br><span class="muted">腹部分肉 → 保留肥瘦夹层 → 逆纹薄切</span></td><td>不能简单当成全部牛腩的同义词。<br>做法：薄切涮煮<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a></span></td></tr><tr><td><strong>嫩肉（潮汕菜单）</strong><br>腰臀至大腿的偏瘦肉块</td><td>腰臀到大腿区域，具体取法看店家。<br><span class="muted">腰臀后腿大块 → 按纹理拆分 → 薄切</span></td><td>这是菜单名，不表示它就是全牛最嫩的肉，也不是菲力。<br>做法：薄切涮煮<br><span class="source-refs">来源：<a href="#source-Z">[Z]</a> <a href="#source-B">[B]</a></span></td></tr></tbody></table></div><h3>容易混淆的范围名</h3><div class="table-responsive"><table class="table"><thead><tr><th>名称与常见外文</th><th>位置与分切</th><th>辨认要点／常见做法</th></tr></thead><tbody><tr><td><strong>肥牛／肥牛卷</strong><br>薄切牛肉商品形态；不是一个部位</td><td>可用腰背、肋腹等多个部位，不能只标一个点。<br><span class="muted">选取肉块 → 按产品工艺成形 → 薄切／卷片</span></td><td>是否原切、来自哪里，要分别看配料表和部位标识。<br>做法：涮煮、薄片烧烤<br><span class="source-refs">来源：<a href="#source-W">[W]</a></span></td></tr><tr><td><strong>沙朗／莎朗</strong><br>跨地区歧义译名</td><td>不同地区可指肋眼、外脊等；单靠中文无法唯一定位。<br><span class="muted">先查英文原名与产地 → 再判断 Ribeye / Striploin / Sirloin</span></td><td>音译名随地区改变；看英文原名、产地与实际切块更可靠。<br>做法：先确认实际切块<br><span class="source-refs">来源：<a href="#source-G">[G]</a> <a href="#source-UK">[UK]</a> <a href="#source-AU">[AU]</a></span></td></tr><tr><td><strong>Karubi／カルビ</strong><br>日式烧肉菜单范围名</td><td>常见肋腹或排骨周围肉，也可能使用肩部肉。<br><span class="muted">选不同适合烧肉的切块 → 修整薄切 → 按菜单命名</span></td><td>“特上”是店家菜单分级；Karubi 不锁定单一肌肉。<br>做法：烧肉<br><span class="source-refs">来源：<a href="#source-J">[J]</a> <a href="#source-K">[K]</a></span></td></tr></tbody></table></div></section><section class="reference"><h2>五组分切关系</h2><section class="demo-reference"><h3>同一段腰部的两条分切路线</h3><svg xmlns="http://www.w3.org/2000/svg" width="736" height="275" viewBox="0 0 736 275"><style>text{fill:#242b26;font:14px 'Noto Sans CJK SC',sans-serif;font-weight:400}path,line,ellipse,rect{vector-effect:non-scaling-stroke}.secondary{fill:#666a65}.cow-outline{fill:#edede6;stroke:#969893;stroke-width:1.3}.cow-region{fill:#f6f5f0;stroke:#d5d5d0;stroke-width:.9}.cow-bone{fill:none;stroke:#c6c6c1;stroke-width:1}.cut-highlight{fill:#e5c7b7;stroke:#b6633d;stroke-width:1.5}.inner-cut{stroke-dasharray:5 3}.leader{fill:none;stroke:#9c9f9a;stroke-width:1}.diagram-ink{fill:#ebd2c4;stroke:#878a85;stroke-width:1}.diagram-other{fill:#cedfd6;stroke:#878a85;stroke-width:1}.diagram-fat{fill:#fffdf8;stroke:#acada8;stroke-width:1}.diagram-bone{fill:#ebeae5;stroke:#969893;stroke-width:1}.diagram-grain{fill:none;stroke:#b2b4af;stroke-width:.9}.diagram-cut{fill:none;stroke:#b6633d;stroke-width:1.5;stroke-dasharray:5 4}</style><rect width="100%" height="100%" fill="#fffdf8"/><title>同一段腰部的两条分切路线</title><desc>同一块短腰可选不同分割路线；美式 Porterhouse 的里脊部分通常更大。图形为结构示意。</desc><defs><marker id="ref-loin" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="#666a65"/></marker></defs><g transform="translate(25.16666666666667 37) scale(1)"><path class="diagram-ink" d="M15 34Q30 13 100 25L112 70Q78 88 28 74Z"/><path class="diagram-other" d="M127 62Q161 49 178 71Q181 101 148 110Q128 105 128 89Z"/><path class="diagram-bone" d="M111 15L122 15 125 67 157 64 159 76 124 82 124 125 112 125 111 81 92 82 91 72 110 66Z"/><path class="diagram-fat" d="M15 34Q28 13 100 25L102 32Q40 24 20 44Z"/></g><text x="122.66666666666667" y="205" text-anchor="middle">带骨腰部截面</text><text x="122.66666666666667" y="231" text-anchor="middle">外脊在外，里脊在内</text><g transform="translate(270.5 37) scale(1)"><path class="diagram-ink" d="M9 29Q43 14 95 29L99 65Q52 78 13 65Z"/><path class="diagram-other" d="M143 46Q176 47 179 75Q172 104 146 101Q121 89 127 66Z"/><path class="diagram-fat" d="M9 29Q43 14 95 29L96 36Q46 24 11 39Z"/></g><text x="368" y="205" text-anchor="middle">路线 A：先去骨</text><text x="368" y="231" text-anchor="middle">分开切成西冷与菲力</text><g transform="translate(515.8333333333334 37) scale(1)"><path class="diagram-ink" d="M20 34Q45 15 103 25L113 77Q67 90 24 73Z"/><path class="diagram-other" d="M128 68Q161 57 174 80Q173 106 147 110Q128 104 127 89Z"/><path class="diagram-bone" d="M112 20L122 20 125 69 157 66 158 78 125 83 126 119 114 119 111 83 97 84 96 74 111 69Z"/></g><text x="613.3333333333334" y="205" text-anchor="middle">路线 B：保骨横切</text><text x="613.3333333333334" y="231" text-anchor="middle">得到 T 骨式牛排</text></svg><p>图中暖色为外脊（西冷），绿色为里脊（菲力），中间浅色为腰椎骨。同一块短腰可选不同分割路线；美式 Porterhouse 的里脊部分通常更大。图形为结构示意。</p><p class="source-refs"><a href="#source-C">[C]</a> <a href="#source-U">[U]</a> <a href="#source-AU">[AU]</a></p></section><section class="demo-reference"><h3>改变留骨方式，改变成品名称</h3><svg xmlns="http://www.w3.org/2000/svg" width="736" height="275" viewBox="0 0 736 275"><style>text{fill:#242b26;font:14px 'Noto Sans CJK SC',sans-serif;font-weight:400}path,line,ellipse,rect{vector-effect:non-scaling-stroke}.secondary{fill:#666a65}.cow-outline{fill:#edede6;stroke:#969893;stroke-width:1.3}.cow-region{fill:#f6f5f0;stroke:#d5d5d0;stroke-width:.9}.cow-bone{fill:none;stroke:#c6c6c1;stroke-width:1}.cut-highlight{fill:#e5c7b7;stroke:#b6633d;stroke-width:1.5}.inner-cut{stroke-dasharray:5 3}.leader{fill:none;stroke:#9c9f9a;stroke-width:1}.diagram-ink{fill:#ebd2c4;stroke:#878a85;stroke-width:1}.diagram-other{fill:#cedfd6;stroke:#878a85;stroke-width:1}.diagram-fat{fill:#fffdf8;stroke:#acada8;stroke-width:1}.diagram-bone{fill:#ebeae5;stroke:#969893;stroke-width:1}.diagram-grain{fill:none;stroke:#b2b4af;stroke-width:.9}.diagram-cut{fill:none;stroke:#b6633d;stroke-width:1.5;stroke-dasharray:5 4}</style><rect width="100%" height="100%" fill="#fffdf8"/><title>改变留骨方式，改变成品名称</title><desc>三种都来自肋背部。战斧的长骨是肋骨；T 骨的 T 形骨来自腰椎。</desc><defs><marker id="ref-rib" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="#666a65"/></marker></defs><g transform="translate(25.16666666666667 37) scale(1)"><path class="diagram-ink" d="M29 38Q65 13 105 33Q124 52 115 85Q97 111 63 105Q27 102 23 74Z"/><ellipse class="diagram-ink" cx="70" cy="64" rx="30" ry="23"/><path class="diagram-fat" d="M30 41Q69 21 101 35L104 41Q65 31 37 48Z"/></g><text x="122.66666666666667" y="205" text-anchor="middle">去骨：肋眼</text><text x="122.66666666666667" y="231" text-anchor="middle">Ribeye</text><g transform="translate(270.5 37) scale(1)"><path class="diagram-bone" d="M108 85Q137 75 144 57L151 64Q142 93 116 99Z"/><path class="diagram-ink" d="M29 38Q65 13 105 33Q124 52 115 85Q97 111 63 105Q27 102 23 74Z"/><ellipse class="diagram-ink" cx="70" cy="64" rx="30" ry="23"/><path class="diagram-fat" d="M30 41Q69 21 101 35L104 41Q65 31 37 48Z"/></g><text x="368" y="205" text-anchor="middle">留骨：带骨肋眼</text><text x="368" y="231" text-anchor="middle">Bone-in ribeye</text><g transform="translate(515.8333333333334 37) scale(1)"><path class="diagram-bone" d="M108 85Q137 75 177 22L185 26Q142 93 116 99Z"/><path class="diagram-ink" d="M29 38Q65 13 105 33Q124 52 115 85Q97 111 63 105Q27 102 23 74Z"/><ellipse class="diagram-ink" cx="70" cy="64" rx="30" ry="23"/><path class="diagram-fat" d="M30 41Q69 21 101 35L104 41Q65 31 37 48Z"/></g><text x="613.3333333333334" y="205" text-anchor="middle">留长骨：战斧</text><text x="613.3333333333334" y="231" text-anchor="middle">Tomahawk</text></svg><p>三种都来自肋背部。战斧的长骨是肋骨；T 骨的 T 形骨来自腰椎。</p><p class="source-refs"><a href="#source-R">[R]</a></p></section><section class="demo-reference"><h3>板腱的中央筋膜怎样处理</h3><svg xmlns="http://www.w3.org/2000/svg" width="736" height="275" viewBox="0 0 736 275"><style>text{fill:#242b26;font:14px 'Noto Sans CJK SC',sans-serif;font-weight:400}path,line,ellipse,rect{vector-effect:non-scaling-stroke}.secondary{fill:#666a65}.cow-outline{fill:#edede6;stroke:#969893;stroke-width:1.3}.cow-region{fill:#f6f5f0;stroke:#d5d5d0;stroke-width:.9}.cow-bone{fill:none;stroke:#c6c6c1;stroke-width:1}.cut-highlight{fill:#e5c7b7;stroke:#b6633d;stroke-width:1.5}.inner-cut{stroke-dasharray:5 3}.leader{fill:none;stroke:#9c9f9a;stroke-width:1}.diagram-ink{fill:#ebd2c4;stroke:#878a85;stroke-width:1}.diagram-other{fill:#cedfd6;stroke:#878a85;stroke-width:1}.diagram-fat{fill:#fffdf8;stroke:#acada8;stroke-width:1}.diagram-bone{fill:#ebeae5;stroke:#969893;stroke-width:1}.diagram-grain{fill:none;stroke:#b2b4af;stroke-width:.9}.diagram-cut{fill:none;stroke:#b6633d;stroke-width:1.5;stroke-dasharray:5 4}</style><rect width="100%" height="100%" fill="#fffdf8"/><title>板腱的中央筋膜怎样处理</title><desc>如果直接横切板腱，中央筋线仍在；Flat iron 的关键是先把这层筋膜去除。</desc><defs><marker id="ref-blade" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="#666a65"/></marker></defs><g transform="translate(25.16666666666667 37) scale(1)"><path class="diagram-ink" d="M15 29Q91 11 178 33L173 100Q82 116 17 94Z"/><path class="diagram-fat" d="M16 63Q101 55 177 64L175 72Q96 64 17 72Z"/><path class="diagram-cut" d="M16 66L177 67"/></g><text x="122.66666666666667" y="205" text-anchor="middle">板腱整块</text><text x="122.66666666666667" y="231" text-anchor="middle">中央有筋膜</text><path class="leader" marker-end="url(#ref-blade)" d="M231.33333333333334 105L257.33333333333337 105"/><g transform="translate(270.5 37) scale(1)"><path class="diagram-ink" d="M13 20Q95 8 176 25L171 48Q90 41 15 51Z"/><path class="diagram-ink" d="M15 88Q96 78 176 89L174 114Q90 125 16 112Z"/><path class="diagram-fat" d="M15 67Q95 60 174 67L173 71Q92 65 16 72Z"/></g><text x="368" y="205" text-anchor="middle">沿中筋分开</text><text x="368" y="231" text-anchor="middle">剔除中央筋膜</text><path class="leader" marker-end="url(#ref-blade)" d="M476.6666666666667 105L502.6666666666667 105"/><g transform="translate(515.8333333333334 37) scale(1)"><path class="diagram-ink" d="M16 35Q54 25 93 38L90 76Q49 86 17 72Z"/><path class="diagram-ink" d="M112 58Q148 44 180 58L177 97Q139 108 112 96Z"/></g><text x="613.3333333333334" y="205" text-anchor="middle">再分份</text><text x="613.3333333333334" y="231" text-anchor="middle">Flat iron</text></svg><p>如果直接横切板腱，中央筋线仍在；Flat iron 的关键是先把这层筋膜去除。</p><p class="source-refs"><a href="#source-F">[F]</a> <a href="#source-A">[A]</a></p></section><section class="demo-reference"><h3>锯切方向决定骨头的样子</h3><svg xmlns="http://www.w3.org/2000/svg" width="736" height="275" viewBox="0 0 736 275"><style>text{fill:#242b26;font:14px 'Noto Sans CJK SC',sans-serif;font-weight:400}path,line,ellipse,rect{vector-effect:non-scaling-stroke}.secondary{fill:#666a65}.cow-outline{fill:#edede6;stroke:#969893;stroke-width:1.3}.cow-region{fill:#f6f5f0;stroke:#d5d5d0;stroke-width:.9}.cow-bone{fill:none;stroke:#c6c6c1;stroke-width:1}.cut-highlight{fill:#e5c7b7;stroke:#b6633d;stroke-width:1.5}.inner-cut{stroke-dasharray:5 3}.leader{fill:none;stroke:#9c9f9a;stroke-width:1}.diagram-ink{fill:#ebd2c4;stroke:#878a85;stroke-width:1}.diagram-other{fill:#cedfd6;stroke:#878a85;stroke-width:1}.diagram-fat{fill:#fffdf8;stroke:#acada8;stroke-width:1}.diagram-bone{fill:#ebeae5;stroke:#969893;stroke-width:1}.diagram-grain{fill:none;stroke:#b2b4af;stroke-width:.9}.diagram-cut{fill:none;stroke:#b6633d;stroke-width:1.5;stroke-dasharray:5 4}</style><rect width="100%" height="100%" fill="#fffdf8"/><title>锯切方向决定骨头的样子</title><desc>短肋可按不同方向分切。牛仔骨里几颗小骨截面，是横切多根肋骨的结果。</desc><defs><marker id="ref-ribs" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="#666a65"/></marker></defs><g transform="translate(25.16666666666667 37) scale(1)"><path class="diagram-ink" d="M20 19L173 22 177 116 20 112Z"/><path class="diagram-bone" d="M42 20L51 21 57 113 47 114Z"/><path class="diagram-bone" d="M90 20L99 21 105 113 95 114Z"/><path class="diagram-bone" d="M139 20L148 21 154 113 144 114Z"/><path class="diagram-cut" d="M71 10L76 125M119 10L125 125"/></g><text x="122.66666666666667" y="205" text-anchor="middle">顺着肋骨分开</text><text x="122.66666666666667" y="231" text-anchor="middle">块状短肋</text><g transform="translate(270.5 37) scale(1)"><path class="diagram-ink" d="M20 19L173 22 177 116 20 112Z"/><path class="diagram-bone" d="M42 20L51 21 57 113 47 114Z"/><path class="diagram-bone" d="M90 20L99 21 105 113 95 114Z"/><path class="diagram-bone" d="M139 20L148 21 154 113 144 114Z"/><path class="diagram-cut" d="M8 54L187 55M8 80L187 81"/></g><text x="368" y="205" text-anchor="middle">横跨多根肋骨</text><text x="368" y="231" text-anchor="middle">示意锯切线</text><g transform="translate(515.8333333333334 37) scale(1)"><path class="diagram-ink" d="M14 42Q98 31 181 43L180 90Q93 100 15 88Z"/><ellipse class="diagram-bone" cx="42" cy="66" rx="15" ry="11"/><ellipse class="diagram-bone" cx="95" cy="66" rx="15" ry="11"/><ellipse class="diagram-bone" cx="148" cy="66" rx="15" ry="11"/></g><text x="613.3333333333334" y="205" text-anchor="middle">成品切面</text><text x="613.3333333333334" y="231" text-anchor="middle">牛仔骨 / Flanken</text></svg><p>短肋可按不同方向分切。牛仔骨里几颗小骨截面，是横切多根肋骨的结果。</p><p class="source-refs"><a href="#source-U">[U]</a></p></section><section class="demo-reference"><h3>拆分肉块与上桌切片，是两件事</h3><svg xmlns="http://www.w3.org/2000/svg" width="736" height="275" viewBox="0 0 736 275"><style>text{fill:#242b26;font:14px 'Noto Sans CJK SC',sans-serif;font-weight:400}path,line,ellipse,rect{vector-effect:non-scaling-stroke}.secondary{fill:#666a65}.cow-outline{fill:#edede6;stroke:#969893;stroke-width:1.3}.cow-region{fill:#f6f5f0;stroke:#d5d5d0;stroke-width:.9}.cow-bone{fill:none;stroke:#c6c6c1;stroke-width:1}.cut-highlight{fill:#e5c7b7;stroke:#b6633d;stroke-width:1.5}.inner-cut{stroke-dasharray:5 3}.leader{fill:none;stroke:#9c9f9a;stroke-width:1}.diagram-ink{fill:#ebd2c4;stroke:#878a85;stroke-width:1}.diagram-other{fill:#cedfd6;stroke:#878a85;stroke-width:1}.diagram-fat{fill:#fffdf8;stroke:#acada8;stroke-width:1}.diagram-bone{fill:#ebeae5;stroke:#969893;stroke-width:1}.diagram-grain{fill:none;stroke:#b2b4af;stroke-width:.9}.diagram-cut{fill:none;stroke:#b6633d;stroke-width:1.5;stroke-dasharray:5 4}</style><rect width="100%" height="100%" fill="#fffdf8"/><title>拆分肉块与上桌切片，是两件事</title><desc>“横纹”相对于肌纤维方向；不是固定相对牛身横切。中、右两图是切片方向对照。</desc><defs><marker id="ref-grain" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="#666a65"/></marker></defs><g transform="translate(25.16666666666667 37) scale(1)"><path class="diagram-ink" d="M13 30Q49 12 93 31L87 101Q47 115 13 97Z"/><path class="diagram-other" d="M107 31Q151 11 180 34L180 99Q141 118 106 98Z"/><path class="diagram-cut" d="M99 18L97 116"/></g><text x="122.66666666666667" y="205" text-anchor="middle">先沿肌间缝分肉</text><text x="122.66666666666667" y="231" text-anchor="middle">得到完整肉块</text><g transform="translate(270.5 37) scale(1)"><path class="diagram-ink" d="M18 28L179 28 179 110 18 110Z"/><path class="diagram-grain" d="M24 39L173 39"/><path class="diagram-grain" d="M24 51L173 51"/><path class="diagram-grain" d="M24 63L173 63"/><path class="diagram-grain" d="M24 75L173 75"/><path class="diagram-grain" d="M24 87L173 87"/><path class="diagram-grain" d="M24 99L173 99"/><path class="diagram-cut" d="M7 70L189 70"/></g><text x="368" y="205" text-anchor="middle">顺纹下刀</text><text x="368" y="231" text-anchor="middle">每片保留较长纤维</text><g transform="translate(515.8333333333334 37) scale(1)"><path class="diagram-ink" d="M18 28L179 28 179 110 18 110Z"/><path class="diagram-grain" d="M24 39L173 39"/><path class="diagram-grain" d="M24 51L173 51"/><path class="diagram-grain" d="M24 63L173 63"/><path class="diagram-grain" d="M24 75L173 75"/><path class="diagram-grain" d="M24 87L173 87"/><path class="diagram-grain" d="M24 99L173 99"/><path class="diagram-cut" d="M67 16L67 121M127 16L127 121"/></g><text x="613.3333333333334" y="205" text-anchor="middle">横纹下刀</text><text x="613.3333333333334" y="231" text-anchor="middle">把长纤维切短</text></svg><p>“横纹”相对于肌纤维方向；不是固定相对牛身横切。中、右两图是切片方向对照。</p><p class="source-refs"><a href="#source-G">[G]</a> <a href="#source-Q">[Q]</a> <a href="#source-Z">[Z]</a></p></section></section><section class="reference"><h2>学习时抓住这四层</h2><ol><li><strong>胴体与大区：</strong>沿脊柱分成左右半胴体，再按体系分为前后部分及肩颈、肋背、腰、臀腿、胸腹等大块。</li><li><strong>肌肉与肉块：</strong>贴骨剔肉或沿天然肌间缝分开；里脊、板腱、小黄瓜条等在这里逐渐成为明确肉块。</li><li><strong>保骨与修整：</strong>留骨、去骨、去中央筋膜、保脂肪盖，会改变商品外观与名称。</li><li><strong>最终切片：</strong>厚牛排、火锅片、条与块是后续加工；同一个部位可以有不同吃法。逆纹是相对肌纤维方向。</li></ol><p>这四层解释了：牛腩、菲力和肥牛卷为什么不能当成同一种层级的名称来背。<a href="#source-G">[G]</a> <a href="#source-C">[C]</a> <a href="#source-Q">[Q]</a></p><h3>关于粤式牛腩细分</h3><p>坑腩、崩沙腩、爽腩等地方俗名，店家取肉与翻译可能不同。这份图册把它们归入“需要核对具体切块”的名称，未据不一致资料画成三块精确、互不重叠的肌肉。点菜或买肉时，可以直接问“来自前胸、肋骨之间、腹壁还是横膈膜附近？”并看实际筋膜与肥瘦结构。</p><h3>建议的学习顺序</h3><p>先在地图依次选择西冷 → 菲力 → 肋眼 → 牛腩 → 牛腱；再进入分切关系看 T 骨、战斧、板腱。最后对照吊龙、匙柄、匙仁、三花趾与五花趾。把新名字挂回身体位置，通常比一次背完全部译名更容易。</p></section><section class="reference"><h2>来源与使用说明</h2><p>整理日期：2026年12月13日。名称用于消费学习；实际贸易以产地分割标准、切块代码与供应商规格为准。烹调方法是常见用途，不是熟度或食品安全指引。</p><div class="source-entry" id="source-G"><strong>[G] 中国牛肉分割标准</strong><p>GB/T 27643—2011，第3、4节与附录C。用于中文名称和分切层级；不照搬有勘误提示的部位图。</p><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3CC321ABE5EC8F9969D9A06FAC0F4B9F" target="_blank" rel="noopener">https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3CC321ABE5EC8F9969D9A06FAC0F4B9F</a></div><div class="source-entry" id="source-C"><strong>[C] 加拿大 CFIA 分割手册</strong><p>用于腰部横截面、解剖大区与前后腿肉的位置。各国分割边界仍有差异。</p><a href="https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/beef" target="_blank" rel="noopener">https://inspection.canada.ca/en/food-labels/labelling/industry/meat-and-poultry-products/meat-cuts/beef</a></div><div class="source-entry" id="source-A"><strong>[A] 澳洲 MLA 部位指南</strong><p>用于澳式名称、部位与常见烹调；不采用该页将 scotch fillet 误列为里脊组成的句子。</p><a href="https://www.australianbeef.com.au/cooking/beef-cuts/" target="_blank" rel="noopener">https://www.australianbeef.com.au/cooking/beef-cuts/</a></div><div class="source-entry" id="source-AU"><strong>[AU] 澳洲 MLA 牛排名称</strong><p>核对 sirloin / porterhouse / New York，以及 scotch fillet / ribeye 的澳洲用法。</p><a href="https://www.australianbeef.com.au/cooking/cooking-techniques/butchers-guide-to-popular-beef-cuts/" target="_blank" rel="noopener">https://www.australianbeef.com.au/cooking/cooking-techniques/butchers-guide-to-popular-beef-cuts/</a></div><div class="source-entry" id="source-UK"><strong>[UK] 英国 AHDB：Striploin</strong><p>英国分割表中 Striploin 使用 Sirloin 名称。</p><a href="https://ahdb.org.uk/striploin" target="_blank" rel="noopener">https://ahdb.org.uk/striploin</a></div><div class="source-entry" id="source-U"><strong>[U] USDA 鲜牛肉分割规格</strong><p>IMPS Fresh Beef Series 100。用于 short ribs、inside/outside skirt、hanger 与美式 T-bone / porterhouse。</p><a href="https://www.ams.usda.gov/sites/default/files/media/IMPS_100_Fresh_Beef%5B1%5D.pdf" target="_blank" rel="noopener">https://www.ams.usda.gov/sites/default/files/media/IMPS_100_Fresh_Beef%5B1%5D.pdf</a></div><div class="source-entry" id="source-F"><strong>[F] 美国牛肉协会：Flat iron</strong><p>Flat iron 从 top blade 去除内部结缔组织后得到。</p><a href="https://www.beefitswhatsfordinner.com/cuts/cut/2502/flat-iron-steak" target="_blank" rel="noopener">https://www.beefitswhatsfordinner.com/cuts/cut/2502/flat-iron-steak</a></div><div class="source-entry" id="source-R"><strong>[R] 美国牛肉协会：带骨肋眼</strong><p>战斧为保留长肋骨、修出外露骨段的带骨肋眼形态。</p><a href="https://www.beefitswhatsfordinner.com/cuts/cut/44475/rib-steak-bone-in" target="_blank" rel="noopener">https://www.beefitswhatsfordinner.com/cuts/cut/44475/rib-steak-bone-in</a></div><div class="source-entry" id="source-Z"><strong>[Z] 潮州牛肉火锅地方标准</strong><p>DB4451/T 9—2024，表2（PDF第6—7页）、表4（第8页）和附录图A.19。地方饮食术语不能自动等同西式肌肉名。</p><a href="https://dbba.sacinfo.org.cn/stdDetail/ea30bd60105310be4692353bc73953f12080202fca4e64bf5a5ebe83f2de97d5" target="_blank" rel="noopener">https://dbba.sacinfo.org.cn/stdDetail/ea30bd60105310be4692353bc73953f12080202fca4e64bf5a5ebe83f2de97d5</a></div><div class="source-entry" id="source-B"><strong>[B] 蔡溪记分割与命名说明</strong><p>商务部老字号数字博物馆。仅用于该店匙仁／匙皮分开命名、背脊吊龙及顺筋膜分割的实务说明。</p><a href="https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c51c05a191644bdfbecb5c4d6370b176" target="_blank" rel="noopener">https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c51c05a191644bdfbecb5c4d6370b176</a></div><div class="source-entry" id="source-N"><strong>[N] 农业部食农教育：牛肉</strong><p>用于牛腩在日常语言中涵盖腹部、近肋带筋脂肉块的解释。</p><a href="https://fae.moa.gov.tw/map/food_item.php?id=259&amp;type=AS01" target="_blank" rel="noopener">https://fae.moa.gov.tw/map/food_item.php?id=259&amp;type=AS01</a></div><div class="source-entry" id="source-J"><strong>[J] USMEF 日美澳名称对照</strong><p>用于ミスジ、ザブトン、イチボ等常见对应；仍需注意规格、年代和菜单差异。</p><a href="https://www.americanmeat.jp/trd/database/rank/parts_b.html" target="_blank" rel="noopener">https://www.americanmeat.jp/trd/database/rank/parts_b.html</a></div><div class="source-entry" id="source-H"><strong>[H] 日本食肉中心：Harami</strong><p>解释横膈膜两部分和 Harami 的广义、狭义用法。</p><a href="https://www.jmi.or.jp/info/word/ha/ha_031.html" target="_blank" rel="noopener">https://www.jmi.or.jp/info/word/ha/ha_031.html</a></div><div class="source-entry" id="source-S"><strong>[S] 日本食肉中心：Sagari</strong><p>Sagari / hanging tender 是横膈膜靠腰椎的部分；一些菜单与 Harami 合称。</p><a href="https://www.jmi.or.jp/info/word/sa/sa_006.html" target="_blank" rel="noopener">https://www.jmi.or.jp/info/word/sa/sa_006.html</a></div><div class="source-entry" id="source-K"><strong>[K] 日本 ALIC：肩部烧肉</strong><p>肩部 Zabuton 也可按特上 Karubi 售卖，说明 Karubi 不能锁定为单一肌肉。</p><a href="https://www.alic.go.jp/koho/kikaku03_001173.html" target="_blank" rel="noopener">https://www.alic.go.jp/koho/kikaku03_001173.html</a></div><div class="source-entry" id="source-I"><strong>[I] 乌拉圭 INAC 分割手册</strong><p>金钱腱 Golden Coin，PDF第108页（纸面第100页）：后腿体系的一种具体分割。其他地区可有不同用法。</p><a href="https://uruguaymeats.uy/wp-content/uploads/2024/05/Manual-Cortes-de-Carne_-CHING-DIGITAL-2023-12-18-1.pdf" target="_blank" rel="noopener">https://uruguaymeats.uy/wp-content/uploads/2024/05/Manual-Cortes-de-Carne_-CHING-DIGITAL-2023-12-18-1.pdf</a></div><div class="source-entry" id="source-W"><strong>[W] 西北农林科技大学牛肉科普</strong><p>仅用于肥牛可以由腰背、腹部等不同部位制作这一有限事实。</p><a href="https://nbcic.nwsuaf.edu.cn/kpxz/109292.htm" target="_blank" rel="noopener">https://nbcic.nwsuaf.edu.cn/kpxz/109292.htm</a></div><div class="source-entry" id="source-Q"><strong>[Q] MLA：逆纹切肉</strong><p>横纹是相对于肌纤维走向，把长纤维切短；不等于固定相对牛身或砧板的方向。</p><a href="https://www.aussiebeefandlamb.sg/blog/How-To-Cut-Your-Meat/" target="_blank" rel="noopener">https://www.aussiebeefandlamb.sg/blog/How-To-Cut-Your-Meat/</a></div></section><p class="download-note">本文件的图示与交互均可离线使用；外部来源链接需联网打开。</p><a class="to-top" href="#top">回到图鉴 ↑</a></main><script>
+(() => {
+ const panel=document.getElementById('ba-cut-panel'), svg=document.getElementById('ba-cut-diagram'), select=document.getElementById('ba-demo');
+ const button=document.createElement('button'); button.type='button'; button.id='ba-play-demo'; button.textContent='播放分切演示';
+ const status=document.createElement('span'); status.setAttribute('aria-live','polite'); status.className='stage-status';
+ svg.before(button,status); let timer=null, groups=[];
+ function stop(){clearTimeout(timer);timer=null;groups.forEach(g=>g.classList.remove('ba-stage-active','ba-stage-muted'));button.textContent='播放分切演示';status.textContent='';}
+ function play(){if(timer!==null){stop();return;} groups=Array.from(svg.children).filter(g=>g.localName==='g');if(groups.length!==3){status.textContent='请重新选择分切关系';return;}button.textContent='停止演示';let i=0;
+ function step(){groups.forEach((g,j)=>{g.classList.toggle('ba-stage-active',i===j);g.classList.toggle('ba-stage-muted',i!==j);});status.textContent='图示 '+(i+1)+' / 3 · '+document.getElementById('beef-atlas').beefAtlas.DEMOS[select.value].panels[i].slice(1).join(' · ');i++;timer=setTimeout(i<groups.length?step:stop,1500);}step();}
+ button.addEventListener('click',play);select.addEventListener('change',stop);new MutationObserver(stop).observe(svg,{childList:true});new MutationObserver(()=>{if(panel.hidden)stop();}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+</body></html>
