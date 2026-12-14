@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200">
+<defs>
+<path id="pine" d="m0 0 6 0-4-7 3 0-4-7 2 0-3-8-4 8 3 0-5 7 4 0-5 7Z"/>
+<g id="grove"><use href="#pine" x="10"/><use href="#pine" x="23" transform="scale(1.2)"/><use href="#pine" x="38" transform="scale(.95)"/><use href="#pine" x="45" transform="scale(1.4)"/><use href="#pine" x="48"/></g>
+</defs>
+<circle cx="412" cy="89" r="67" fill="#f5ad59"/>
+<path fill="#ccd8ce" d="M0 189 133 141 198 105 220 109 275 73 332 127 354 133 437 99 471 115 578 74 620 100V200H0Z"/>
+<path fill="#729794" d="M72 190 212 138 261 105 278 110 350 50 374 73 385 69 459 134 507 112 571 160 620 135V200H70Z"/>
+<path fill="#fffdf5" d="M302 90 350 50 374 73 385 69 424 104 391 89 389 95 362 79 373 102 349 87 336 107 339 78 318 97 323 87Z"/>
+<path fill="#396960" d="m134 199 120-54 48-13 49-45-15 31 3 7 69-2 36 18 41-20 14 5 46-23 75 26v71Z"/>
+<path fill="#e5bd74" d="M36 200Q138 151 219 163T391 167Q509 126 620 148V200Z"/>
+<path fill="#85a479" d="M0 200Q122 157 233 170T425 156Q547 125 620 149V200Z"/>
+<path fill="#fbf3da" d="M317 200Q291 186 392 176T434 161L453 158Q512 167 408 183T397 200Z"/>
+<g fill="#204e45"><path d="M425 200Q537 151 620 165V200ZM0 200Q89 177 153 185T288 200Z"/><use href="#grove" x="480" y="184"/><use href="#grove" transform="translate(522 174) scale(1.6)"/><use href="#grove" transform="translate(560 175) scale(2)"/><use href="#grove" x="118" y="190"/><use href="#grove" transform="translate(157 194) scale(1.5)"/></g>
+<g fill="none" stroke="#264940" stroke-width="2.5" stroke-linecap="round"><path d="M189 56q9-2 15 6 1-8 12-11M228 35q8 0 12 5 3-7 10-8M232 69q7-2 10 4 2-7 9-8"/></g>
+</svg>
