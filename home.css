@@ -31,3 +31,24 @@ h2{font-size:19px}nav p{font-size:13px}b{width:32px;height:32px;font-size:18px}
 footer{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){nav a,nav svg{transition:none;transform:none!important}}
+
+.archive{margin-top:26px}
+.archive summary{
+  display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;
+  min-height:64px;padding:12px 22px;background:#e9eee5;border-radius:12px;
+  font-size:17px;font-weight:650;letter-spacing:.06em;
+}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary::before{
+  content:"";width:23px;height:23px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23183d38' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 9v11h16V9M2 4h20v5H2zM10 13h4'/%3E%3C/svg%3E");
+}
+.archive summary small{display:block;margin-left:auto;color:#466156;letter-spacing:0}
+.archive summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
+.archive[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.archive summary:hover{background:#e1e9da}
+.archive summary:focus-visible{outline:2px solid #184b45;outline-offset:3px}
+@media(max-width:760px){
+  .archive{margin-top:20px}
+  .archive summary{min-height:56px;padding:10px 16px;gap:10px}
+}
